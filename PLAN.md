@@ -194,6 +194,7 @@ gtp-project/
 - [x] تولید `game_output.json`
 
 ### تحویل
+- [x] مثال کاری متفاوت از مثال استاد (`code/toy_example.py` + `docs/EXPLANATION.md`)
 - [ ] `README.md` با دستور اجرا
 - [ ] `docs/video_script.md` (اسکریپت ویدیو، زمان‌بندی‌شده)
 - [ ] ضبط `video.mp4` (توسط خودت)
