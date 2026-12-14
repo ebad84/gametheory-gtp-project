@@ -1,0 +1,158 @@
+{
+  "subjects_total": 424,
+  "repeat_scans_dropped": 19,
+  "n_nodes": 168,
+  "no_cdr_label_excluded": 180,
+  "params": {
+    "density": 0.08,
+    "fdr": 0.05
+  },
+  "control": {
+    "n_subjects": 132,
+    "n_pairs": 14028,
+    "n_fdr_significant": 1695,
+    "tau_abs_r": 0.26746065391196844,
+    "n_edges": 1122,
+    "n_nodes": 168,
+    "density": 0.08,
+    "positive_edges": 1120,
+    "negative_edges": 2,
+    "isolated_nodes": [
+      "lh_G_subcallosal",
+      "lh_S_occipital_anterior",
+      "rh_G_subcallosal"
+    ],
+    "largest_components": [
+      165,
+      1,
+      1,
+      1
+    ],
+    "mean_degree": 13.357,
+    "clustering": 0.3139,
+    "top_degree": [
+      [
+        "rh_G_frontal_superior",
+        48
+      ],
+      [
+        "rh_S_cingulate-Main_part_and_Intracingulate",
+        43
+      ],
+      [
+        "lh_G_frontal_superior",
+        34
+      ],
+      [
+        "lh_G_precentral",
+        34
+      ],
+      [
+        "lh_S_cingulate-Main_part_and_Intracingulate",
+        34
+      ],
+      [
+        "rh_S_orbital-H_shapped",
+        34
+      ],
+      [
+        "lh_Lat_Fissure-post_sgt",
+        33
+      ],
+      [
+        "lh_S_central",
+        33
+      ],
+      [
+        "lh_S_occipito-temporal_lateral",
+        33
+      ],
+      [
+        "lh_S_frontal_inferior",
+        31
+      ]
+    ]
+  },
+  "impaired": {
+    "n_subjects": 93,
+    "n_pairs": 14028,
+    "n_fdr_significant": 2207,
+    "tau_abs_r": 0.327208038045622,
+    "n_edges": 1122,
+    "n_nodes": 168,
+    "density": 0.08,
+    "positive_edges": 1120,
+    "negative_edges": 2,
+    "isolated_nodes": [
+      "lh_S_paracentral",
+      "lh_S_subparietal",
+      "rh_G_subcallosal"
+    ],
+    "largest_components": [
+      165,
+      1,
+      1,
+      1
+    ],
+    "mean_degree": 13.357,
+    "clustering": 0.3219,
+    "top_degree": [
+      [
+        "lh_G_frontal_superior",
+        53
+      ],
+      [
+        "rh_G_parietal_inferior-Angular_part",
+        46
+      ],
+      [
+        "lh_G_temp_sup-Planum_polare",
+        44
+      ],
+      [
+        "rh_G_frontal_superior",
+        43
+      ],
+      [
+        "lh_G_frontal_inf-Opercular_part",
+        35
+      ],
+      [
+        "rh_G_parietal_inferior-Supramarginal_part",
+        32
+      ],
+      [
+        "rh_S_calcarine",
+        31
+      ],
+      [
+        "rh_S_intraparietal-and_Parietal_transverse",
+        31
+      ],
+      [
+        "lh_G_parietal_inferior-Supramarginal_part",
+        30
+      ],
+      [
+        "rh_S_temporal_superior",
+        30
+      ]
+    ]
+  },
+  "edge_overlap": {
+    "shared": 343,
+    "control_only": 779,
+    "impaired_only": 779,
+    "jaccard": 0.1804
+  },
+  "top_atrophy_nodes": {
+    "Right-Hippocampus": 0.93,
+    "Right-Amygdala": 0.915,
+    "Left-Hippocampus": 0.864,
+    "rh_G_occipit-temp_med-Parahippocampal_part": 0.862,
+    "Left-Amygdala": 0.84,
+    "lh_G_precuneus": 0.787,
+    "rh_S_subparietal": 0.621,
+    "lh_S_temporal_superior": 0.62
+  }
+}
