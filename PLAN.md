@@ -196,6 +196,7 @@ gtp-project/
 ### تحویل
 - [x] مثال کاری متفاوت از مثال استاد (`code/toy_example.py` + `docs/EXPLANATION.md`)
 - [x] پنج مثال متفاوت (`code/examples5.py` + `docs/EXAMPLES.md`)
+- [x] مثال‌های پروتکل سخت‌افزاری (`code/hardware_examples.py` + `docs/HARDWARE_EXAMPLES.md`)
 - [ ] `README.md` با دستور اجرا
 - [ ] `docs/video_script.md` (اسکریپت ویدیو، زمان‌بندی‌شده)
 - [ ] ضبط `video.mp4` (توسط خودت)

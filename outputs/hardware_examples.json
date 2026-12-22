@@ -1,0 +1,230 @@
+{
+ "H1_UART": {
+  "rates": [
+   9600,
+   57600,
+   115200,
+   230400
+  ],
+  "goodput_kbps_if_match": [
+   9.14,
+   41.01,
+   48.84,
+   0.0
+  ],
+  "pure_NE": [
+   [
+    9600,
+    9600
+   ],
+   [
+    57600,
+    57600
+   ],
+   [
+    115200,
+    115200
+   ],
+   [
+    230400,
+    230400
+   ]
+  ],
+  "payoff_dominant": [
+   115200,
+   115200
+  ]
+ },
+ "H2_CAN": {
+  "mixed_NE": {
+   "P_urgent": [
+    0.5,
+    0.2,
+    0.1667
+   ],
+   "max_indifference_error": 3.1992741789110823e-12,
+   "expected_payoffs": [
+    2.0,
+    0.0,
+    0.0
+   ]
+  },
+  "best_response_path_from_all_normal": [
+   "NNN",
+   "NUN",
+   "UUN",
+   "UNN",
+   "NNN",
+   "NUN",
+   "UUN",
+   "UNN"
+  ],
+  "values": [
+   3.0,
+   2.0,
+   2.5
+  ],
+  "urgent_cost": 1.0,
+  "pure_NE": [],
+  "NE_payoffs": [],
+  "all_normal_payoffs": [
+   3.0,
+   0.0,
+   0.0
+  ]
+ },
+ "H3_I2C_stretch": {
+  "n": 4,
+  "b": 3.0,
+  "c": 1.0,
+  "NE_no_penalty": [
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "payoff_each_at_NE": -1.0,
+  "payoff_each_if_nobody_stretches": 0.0,
+  "NE_with_timeout_penalty_2.5": [
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "penalty_threshold": 2.0
+ },
+ "H4_shared_bus": {
+  "pure_NE": [
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ]
+  ],
+  "mixed_symmetric_p": 0.5528,
+  "indifference_error": 8.326672684688674e-17,
+  "throughput_at_NE": 0.3317,
+  "throughput_max_at_p=1/n": 0.4444
+ },
+ "H5_protocol_graph": {
+  "edges": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "degrees": {
+   "0": 3,
+   "1": 2,
+   "2": 2,
+   "3": 3,
+   "4": 2,
+   "5": 2
+  },
+  "n_pure_NE": 16,
+  "n_consensus_NE": 4,
+  "best_NE": [
+   "SPI",
+   "SPI",
+   "SPI",
+   "SPI",
+   "SPI",
+   "SPI"
+  ],
+  "potential_best": 13.8,
+  "consensus_potentials": {
+   "UART": 5.8,
+   "I2C": 8.7,
+   "CAN": 8.0,
+   "SPI": 13.8
+  },
+  "best_response_end_states(400 starts)": {
+   "SSSSSS": 243,
+   "IIIIII": 72,
+   "CCCCCC": 26,
+   "IIIISS": 11,
+   "UUUUUU": 8,
+   "ISSIII": 7
+  }
+ },
+ "H6_SPI": {
+  "threshold_p_fast": 0.36,
+  "check_EV20_minus_EV4_at_threshold": -8.881784197001252e-16,
+  "table": {
+   "0.2": {
+    "EV": {
+     "4": 4.0,
+     "10": -2.0,
+     "20": 0.0
+    },
+    "best_clock_MHz": 4,
+    "value_of_knowing_type(WHO_AM_I)": 3.2
+   },
+   "0.36": {
+    "EV": {
+     "4": 4.0,
+     "10": 0.4,
+     "20": 4.0
+    },
+    "best_clock_MHz": 4,
+    "value_of_knowing_type(WHO_AM_I)": 5.76
+   },
+   "0.5": {
+    "EV": {
+     "4": 4.0,
+     "10": 2.5,
+     "20": 7.5
+    },
+    "best_clock_MHz": 20,
+    "value_of_knowing_type(WHO_AM_I)": 4.5
+   },
+   "0.8": {
+    "EV": {
+     "4": 4.0,
+     "10": 7.0,
+     "20": 15.0
+    },
+    "best_clock_MHz": 20,
+    "value_of_knowing_type(WHO_AM_I)": 1.8
+   }
+  }
+ }
+}
