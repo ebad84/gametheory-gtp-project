@@ -1,0 +1,205 @@
+{
+ "A": {
+  "players": [
+   "lh_G_frontomarginal",
+   "lh_S_intermedius_primus-Jensen"
+  ],
+  "r": -0.28,
+  "payoff_P1": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    -0.678
+   ]
+  ],
+  "NE": [
+   {
+    "p1": [
+     1.0,
+     0.0
+    ],
+    "p2": [
+     0.0,
+     1.0
+    ],
+    "u1": 0.0,
+    "u2": 1.0
+   },
+   {
+    "p1": [
+     0.0,
+     1.0
+    ],
+    "p2": [
+     1.0,
+     0.0
+    ],
+    "u1": 1.0,
+    "u2": 0.0
+   },
+   {
+    "p1": [
+     0.403949,
+     0.596051
+    ],
+    "p2": [
+     0.403949,
+     0.596051
+    ],
+    "u1": -0.0,
+    "u2": 0.0
+   }
+  ]
+ },
+ "B": {
+  "seeds": [
+   "Left-Hippocampus",
+   "Right-Hippocampus"
+  ],
+  "curve": [
+   {
+    "theta": 0.1,
+    "affected_control": 168,
+    "affected_impaired": 168,
+    "NE_verified": true
+   },
+   {
+    "theta": 0.15,
+    "affected_control": 168,
+    "affected_impaired": 168,
+    "NE_verified": true
+   },
+   {
+    "theta": 0.2,
+    "affected_control": 22,
+    "affected_impaired": 6,
+    "NE_verified": true
+   },
+   {
+    "theta": 0.25,
+    "affected_control": 6,
+    "affected_impaired": 6,
+    "NE_verified": true
+   },
+   {
+    "theta": 0.3,
+    "affected_control": 5,
+    "affected_impaired": 5,
+    "NE_verified": true
+   },
+   {
+    "theta": 0.4,
+    "affected_control": 5,
+    "affected_impaired": 5,
+    "NE_verified": true
+   },
+   {
+    "theta": 0.5,
+    "affected_control": 5,
+    "affected_impaired": 5,
+    "NE_verified": true
+   }
+  ]
+ },
+ "C": {
+  "delta_control": 0.1102,
+  "max_FOC_error": 3.552713678800501e-15,
+  "total_effort_control": 418.25,
+  "total_effort_impaired": 446.79,
+  "alone_total": 141.57,
+  "top5_control": {
+   "rh_S_cingulate-Main_part_and_Intracingulate": 6.9,
+   "rh_G_frontal_superior": 6.677,
+   "rh_S_orbital-H_shapped": 5.96,
+   "lh_G_precentral": 5.832,
+   "lh_S_cingulate-Main_part_and_Intracingulate": 5.518
+  },
+  "mean_effort_hippocampi_control": 1.448,
+  "mean_effort_hippocampi_impaired": 2.574,
+  "alone_hippocampi": 0.518
+ },
+ "D": {
+  "lobes": [
+   "subcortical",
+   "temporal",
+   "parietal",
+   "frontal"
+  ],
+  "mean_atrophy_d": [
+   0.419,
+   0.392,
+   0.434,
+   0.226
+  ],
+  "attacker_payoff": [
+   [
+    0.167,
+    0.419,
+    0.419,
+    0.419
+   ],
+   [
+    0.392,
+    0.157,
+    0.392,
+    0.392
+   ],
+   [
+    0.434,
+    0.434,
+    0.174,
+    0.434
+   ],
+   [
+    0.226,
+    0.226,
+    0.226,
+    0.091
+   ]
+  ],
+  "attacker_mix": [
+   0.33,
+   0.352,
+   0.318,
+   0.0
+  ],
+  "defender_mix": [
+   0.348,
+   0.258,
+   0.394,
+   0.0
+  ],
+  "value": 0.3313,
+  "value_check_defender": 0.3313,
+  "n_NE_support_enumeration": 1
+ },
+ "E": {
+  "control": {
+   "phi": {
+    "Left-Hippocampus": 0.944,
+    "Right-Hippocampus": 1.018,
+    "Left-Amygdala": 0.805,
+    "Right-Amygdala": 0.946,
+    "rh_G_occipit-temp_med-Parahippocampal_part": 0.635,
+    "lh_G_precuneus": 0.301
+   },
+   "v_grand": 4.649,
+   "sum_phi": 4.649
+  },
+  "impaired": {
+   "phi": {
+    "Left-Hippocampus": 1.242,
+    "Right-Hippocampus": 1.234,
+    "Left-Amygdala": 1.257,
+    "Right-Amygdala": 1.303,
+    "rh_G_occipit-temp_med-Parahippocampal_part": 0.737,
+    "lh_G_precuneus": 0.586
+   },
+   "v_grand": 6.358,
+   "sum_phi": 6.358
+  }
+ }
+}
