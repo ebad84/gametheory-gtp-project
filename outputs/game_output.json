@@ -44,6 +44,43 @@
     "I_uniform": 0.05,
     "I_atrophy": 0.35
   },
+  "comparison_threshold_contagion": {
+    "seeds": [
+      "Left-Hippocampus",
+      "Right-Hippocampus"
+    ],
+    "rule": "node affected iff sum_j w_ij s_j >= theta * sum_j w_ij (positive weights, equal-strength normalised)",
+    "all_fixed_points_are_NE": true,
+    "first_theta_where_spread_below_half": {
+      "control": 0.2,
+      "impaired": 0.2
+    },
+    "affected_at_theta_0.20_control": [
+      "lh_G_occipital_superior",
+      "lh_G_occipit-temp_med-Parahippocampal_part",
+      "lh_G_subcallosal",
+      "lh_S_occipital_anterior",
+      "lh_S_orbital_medial-Or_olfactory",
+      "rh_G_insular_long",
+      "rh_G_occipit-temp_med-Parahippocampal_part",
+      "rh_G_subcallosal",
+      "Left-Thalamus-Proper",
+      "Left-Caudate",
+      "Left-Putamen",
+      "Left-Pallidum",
+      "Left-Hippocampus",
+      "Left-Amygdala",
+      "Left-Accumbens-area",
+      "Right-Thalamus-Proper",
+      "Right-Caudate",
+      "Right-Putamen",
+      "Right-Pallidum",
+      "Right-Hippocampus",
+      "Right-Amygdala",
+      "Right-Accumbens-area"
+    ],
+    "curve_file": "contagion_comparison.csv"
+  },
   "interpretation_and_caveats": [
     "Exact potential game: pure Nash equilibria exist; every equilibrium found was verified by unilateral-deviation check.",
     "Uniform-cost scenarios have a single trivial equilibrium (all High); the cost scenarios (atrophy) create the interesting equilibria.",
@@ -357,6 +394,8 @@
     "equilibria_summary.csv",
     "equilibria_sweep.csv",
     "node_equilibrium.csv",
-    "resilience_curve.png"
+    "resilience_curve.png",
+    "contagion_comparison.csv",
+    "contagion_curve.png"
   ]
 }

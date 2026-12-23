@@ -150,6 +150,20 @@ def scenario_games(edges, nodes, atrophy, p):
     return sc
 
 
+def contagion(W, seeds, theta):
+    """Threshold game: node plays 1 (affected) iff weighted share of affected neighbours >= theta.
+    Monotone game -> iterate from seeds to the smallest fixed point; fixed points are pure Nash equilibria."""
+    Wp = np.clip(W, 0, None); th = theta * Wp.sum(1)
+    s = np.zeros(len(W), int); s[seeds] = 1
+    while True:
+        new = ((Wp @ s >= th) | (s == 1)).astype(int); new[seeds] = 1
+        if (new == s).all():
+            break
+        s = new
+    ok = all((s[i] == 1) == (Wp[i] @ s >= th[i]) for i in range(len(W)) if i not in set(seeds))
+    return s, ok
+
+
 def cascade(game, rng, n_orders=20):
     """Start from the healthy all-High state, relax by best-response (random update orders)."""
     res = []
@@ -283,6 +297,32 @@ def main():
     ax.set_title("Resilience of the High state (cascade from all-High)"); ax.legend(frameon=False); ax.grid(alpha=.3)
     fig.savefig(out / "resilience_curve.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
+    # ---- 6. comparison model: threshold contagion seeded at both hippocampi ----
+    seeds = [idx["Left-Hippocampus"], idx["Right-Hippocampus"]]
+    thetas = np.round(np.arange(0.05, 0.501, 0.025), 3)
+    rows = []
+    for th in thetas:
+        r_ = {"theta": float(th)}
+        for tag, gname in (("control", "C_uniform"), ("impaired", "I_uniform")):
+            sv, ok = contagion(games[gname].W, seeds, float(th))
+            r_[f"affected_{tag}"] = int(sv.sum()); r_[f"NE_ok_{tag}"] = bool(ok)
+        rows.append(r_)
+    ct = pd.DataFrame(rows); ct.to_csv(out / "contagion_comparison.csv", index=False)
+    tip_c = {t: float(ct[ct[f"affected_{t}"] < 0.5 * len(nodes)].theta.min()) for t in ("control", "impaired")}
+    s_ex, _ = contagion(games["C_uniform"].W, seeds, 0.20)
+    fig, ax = plt.subplots(figsize=(7.5, 4.4))
+    ax.plot(ct.theta, ct.affected_control, color="#2e8b57", lw=2, marker="o", ms=3, label="Control")
+    ax.plot(ct.theta, ct.affected_impaired, color="#c0392b", lw=2, marker="s", ms=3, label="Impaired")
+    ax.set_xlabel("activation threshold theta"); ax.set_ylabel("number of affected regions (of 168)")
+    ax.set_title("Threshold contagion seeded at both hippocampi"); ax.legend(frameon=False); ax.grid(alpha=.3)
+    fig.savefig(out / "contagion_curve.png", dpi=150, bbox_inches="tight"); plt.close(fig)
+    contagion_json = {"seeds": ["Left-Hippocampus", "Right-Hippocampus"],
+                      "rule": "node affected iff sum_j w_ij s_j >= theta * sum_j w_ij (positive weights, equal-strength normalised)",
+                      "all_fixed_points_are_NE": bool(ct.NE_ok_control.all() and ct.NE_ok_impaired.all()),
+                      "first_theta_where_spread_below_half": tip_c,
+                      "affected_at_theta_0.20_control": [nodes[i] for i in np.where(s_ex == 1)[0]],
+                      "curve_file": "contagion_comparison.csv"}
+
     summary = pd.DataFrame([{"scenario": k, **v["cascade_from_all_High"], **{f"rs_{kk}": vv for kk, vv in v["random_starts"].items()}} for k, v in scen_out.items()])
     summary.to_csv(out / "equilibria_summary.csv", index=False)
 
@@ -299,6 +339,7 @@ def main():
         },
         "verification": verification,
         "tipping_coupling_lambda_75pct_High": tip,
+        "comparison_threshold_contagion": contagion_json,
         "interpretation_and_caveats": [
             "Exact potential game: pure Nash equilibria exist; every equilibrium found was verified by unilateral-deviation check.",
             "Uniform-cost scenarios have a single trivial equilibrium (all High); the cost scenarios (atrophy) create the interesting equilibria.",
@@ -309,7 +350,7 @@ def main():
         "focal_subgames": focal_json,
         "collapsed_regions_in_disease_scenario(I_atrophy)": {k: round(float(v), 3) for k, v in collapsed.head(25).items()},
         "n_collapsed_regions_in_disease_scenario": int(len(collapsed)),
-        "files": ["payoff_matrix.csv", "equilibria_summary.csv", "equilibria_sweep.csv", "node_equilibrium.csv", "resilience_curve.png"],
+        "files": ["payoff_matrix.csv", "equilibria_summary.csv", "equilibria_sweep.csv", "node_equilibrium.csv", "resilience_curve.png", "contagion_comparison.csv", "contagion_curve.png"],
     }
     with open(out / "game_output.json", "w") as fh:
         json.dump(game_json, fh, indent=2, ensure_ascii=False)
