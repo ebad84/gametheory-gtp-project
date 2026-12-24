@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.optimize import linprog
 from phase1 import residualize, design, pairwise_corr
-from phase2 import load_W, support_enumeration
+from baseline_levels import load_W, support_enumeration
 
 root = Path(__file__).resolve().parents[1] / "outputs"
 edges = pd.read_csv(root / "graph_edges.csv"); atr = pd.read_csv(root / "node_atrophy.csv")

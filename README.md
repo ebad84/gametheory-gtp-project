@@ -7,7 +7,8 @@ Game Theory & Graph Analysis course project. See [PLAN.md](PLAN.md) for the full
 pip install -r requirements.txt
 ln -s /path/to/unzipped/OASIS4students data   # or pass --data-dir
 python code/phase1.py
-python code/phase2.py   # needs outputs/ from phase1
+python code/phase2.py   # Stag Hunt game (needs outputs/ from phase1; ~2.5 min with permutation test)
+python code/baseline_levels.py   # earlier 3-level model, kept for comparison
 ```
 
 ## Push to GitHub (run on your own machine)

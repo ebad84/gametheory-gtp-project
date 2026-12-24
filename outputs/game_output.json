@@ -1,401 +1,178 @@
 {
   "game_definition": {
     "players": {
-      "description": "each of the 168 graph nodes (brain regions) is a player; neighbours = graph edges",
+      "description": "brain regions = nodes of the phase-1 graph (168); payoff tables use focal sub-games",
       "n_players": 168,
-      "focal_players_for_payoff_matrix": [
+      "focal_pair": [
         "Left-Hippocampus",
         "Right-Hippocampus"
+      ],
+      "focal_limbic4": [
+        "Left-Hippocampus",
+        "Right-Hippocampus",
+        "Left-Amygdala",
+        "Right-Amygdala"
       ]
     },
     "strategies": {
-      "set_per_player": [
-        "Low",
-        "Mid",
-        "High"
-      ],
-      "encoding": {
-        "Low": 0,
-        "Mid": 1,
-        "High": 2
-      }
+      "Stag": "rely on the network (pays only with Stag neighbours)",
+      "Hare": "self-reliant, safe payoff h"
     },
-    "outcome": "strategy profile s -> payoff vector u(s), potential Phi(s) and level fractions",
-    "utility": "u_i(s) = lam * sum_j w_ij * kappa(s_i,s_j) + b*s_i - c_i*s_i^2 ; kappa(a,b)=1-(a-b)^2/4",
-    "potential": "Phi(s) = lam * sum_{i<j} w_ij kappa(s_i,s_j) + sum_i (b s_i - c_i s_i^2)  (exact potential game)",
-    "cost": {
-      "uniform": "c_i = c0",
-      "atrophy": "c_i = c0 + alpha*max(d_i,0), d_i = Cohen's d (Control - Impaired, covariate-adjusted volume)"
+    "outcome": "strategy profile -> payoff vector and stag coalition {i: s_i = Stag}",
+    "utility": {
+      "Hare": "u_i = h",
+      "Stag": "u_i = sum_j A_ij s_j",
+      "A_ij": "w_ij * g_i * g_j (positive weights, equal mean strength in both groups)",
+      "integrity": "g_i = 1 - phi * d_i^+ / max(d^+)",
+      "safe_payoff": "h = eta * median_i(sum_j A_ij of Control)"
     },
+    "potential": "Phi(s) = 0.5 s'As - h sum(s): exact potential game",
     "parameters": {
-      "lam": 0.3,
-      "b": 1.0,
-      "c0": 0.15,
-      "alpha": 0.6,
-      "normalize": true
+      "eta": 0.4,
+      "phi": 0.5,
+      "density": 0.08,
+      "fdr": 0.05
     }
   },
   "verification": {
-    "max_abs_error_potential_identity": 5.1958437552457326e-14
+    "max_abs_error_potential_identity": 3.042011087472929e-14
   },
-  "tipping_coupling_lambda_75pct_High": {
-    "C_uniform": 0.05,
-    "C_atrophy": 0.3,
-    "I_uniform": 0.05,
-    "I_atrophy": 0.35
-  },
-  "comparison_threshold_contagion": {
-    "seeds": [
-      "Left-Hippocampus",
-      "Right-Hippocampus"
-    ],
-    "rule": "node affected iff sum_j w_ij s_j >= theta * sum_j w_ij (positive weights, equal-strength normalised)",
-    "all_fixed_points_are_NE": true,
-    "first_theta_where_spread_below_half": {
-      "control": 0.2,
-      "impaired": 0.2
+  "focal_pair_hippocampi": {
+    "control": {
+      "a_stag_stag_units": 1.0,
+      "h_hare_units": 0.4,
+      "unit_raw_value": 0.20133,
+      "a_stag_stag_raw": 0.20133,
+      "pure_NE": [
+        [
+          "Stag",
+          "Stag"
+        ],
+        [
+          "Hare",
+          "Hare"
+        ]
+      ],
+      "mixed_NE_prob_stag": 0.4,
+      "indifference_error": 0.0,
+      "deviation_loss_StagStag": 0.6,
+      "deviation_loss_HareHare": 0.4,
+      "risk_dominant": "Stag-Stag",
+      "payoff_dominant": "Stag-Stag",
+      "stag_needs_belief_above": 0.4
     },
-    "affected_at_theta_0.20_control": [
-      "lh_G_occipital_superior",
-      "lh_G_occipit-temp_med-Parahippocampal_part",
-      "lh_G_subcallosal",
-      "lh_S_occipital_anterior",
-      "lh_S_orbital_medial-Or_olfactory",
-      "rh_G_insular_long",
-      "rh_G_occipit-temp_med-Parahippocampal_part",
-      "rh_G_subcallosal",
-      "Left-Thalamus-Proper",
-      "Left-Caudate",
-      "Left-Putamen",
-      "Left-Pallidum",
-      "Left-Hippocampus",
-      "Left-Amygdala",
-      "Left-Accumbens-area",
-      "Right-Thalamus-Proper",
-      "Right-Caudate",
-      "Right-Putamen",
-      "Right-Pallidum",
-      "Right-Hippocampus",
-      "Right-Amygdala",
-      "Right-Accumbens-area"
-    ],
-    "curve_file": "contagion_comparison.csv"
+    "impaired": {
+      "a_stag_stag_units": 0.8794,
+      "h_hare_units": 0.4,
+      "unit_raw_value": 0.20133,
+      "a_stag_stag_raw": 0.17706,
+      "pure_NE": [
+        [
+          "Stag",
+          "Stag"
+        ],
+        [
+          "Hare",
+          "Hare"
+        ]
+      ],
+      "mixed_NE_prob_stag": 0.4548,
+      "indifference_error": 0.0,
+      "deviation_loss_StagStag": 0.4794,
+      "deviation_loss_HareHare": 0.4,
+      "risk_dominant": "Stag-Stag",
+      "payoff_dominant": "Stag-Stag",
+      "stag_needs_belief_above": 0.4548
+    }
   },
-  "interpretation_and_caveats": [
-    "Exact potential game: pure Nash equilibria exist; every equilibrium found was verified by unilateral-deviation check.",
-    "Uniform-cost scenarios have a single trivial equilibrium (all High); the cost scenarios (atrophy) create the interesting equilibria.",
-    "Regions with large atrophy effect size (hippocampus, amygdala, parahippocampal...) are intrinsically vulnerable; neighbours can rescue some of them (n_rescued_by_neighbours).",
-    "Control vs Impaired difference is sensitive to the coupling lambda (curves cross, see equilibria_sweep.csv) and to weight normalisation: with raw weights the smaller Impaired sample has larger |r| and looks MORE resilient. Treat the comparison as a modelling illustration, not clinical evidence."
+  "focal_limbic4": {
+    "control": {
+      "h": 0.4,
+      "pure_NE": [
+        "SSSS",
+        "HHHH"
+      ],
+      "potential_maximiser": "SSSS",
+      "potentials": {
+        "SSSS": 0.3486,
+        "HHHH": 0.0
+      }
+    },
+    "impaired": {
+      "h": 0.4,
+      "pure_NE": [
+        "SSSS",
+        "HHHH"
+      ],
+      "potential_maximiser": "SSSS",
+      "potentials": {
+        "SSSS": 0.6592,
+        "HHHH": 0.0
+      }
+    }
+  },
+  "network": {
+    "control": {
+      "h": 1.0238,
+      "greatest_stag_coalition": 134,
+      "all_Hare_is_NE": true,
+      "all_Stag_is_NE": false,
+      "random_starts": 300,
+      "n_distinct_NE": 8,
+      "share_ending_all_Hare": 0.0,
+      "mean_coalition_size": 123.93333333333334,
+      "share_ending_in_greatest_NE": 0.0,
+      "potential_greatest_NE": 99.41185386239573,
+      "potential_best_found": 99.71478562991808,
+      "best_found_size": 127
+    },
+    "impaired": {
+      "h": 1.0238,
+      "greatest_stag_coalition": 141,
+      "all_Hare_is_NE": true,
+      "all_Stag_is_NE": false,
+      "random_starts": 300,
+      "n_distinct_NE": 15,
+      "share_ending_all_Hare": 0.0,
+      "mean_coalition_size": 132.18666666666667,
+      "share_ending_in_greatest_NE": 0.0,
+      "potential_greatest_NE": 83.18829342371276,
+      "potential_best_found": 83.28645661570161,
+      "best_found_size": 135
+    },
+    "who_drops_out_control": {
+      "mean_atrophy_d_excluded": 0.19538235294117648,
+      "mean_atrophy_d_included": 0.31243283582089554,
+      "mannwhitney_p_excluded_more_atrophic": 0.9994894027550828,
+      "hippocampi_in_coalition": {
+        "Left-Hippocampus": 1,
+        "Right-Hippocampus": 1
+      }
+    }
+  },
+  "permutation_test": {
+    "n_permutations": 150,
+    "observed_coalition_diff_control_minus_impaired": -7,
+    "p_two_sided_coalition": 0.5827814569536424,
+    "observed_pair_coupling_diff": 0.0243,
+    "p_two_sided_pair_coupling": 0.6754966887417219,
+    "perm_coalition_diff_mean_sd": [
+      -3.92,
+      10.050883874897107
+    ],
+    "check_same_as_saved_graph": true
+  },
+  "caveats": [
+    "w_ij are structural covariances between subjects, not functional connections.",
+    "h (eta) and phi are modelling choices; the conclusions are shown for a sweep of eta in coalition_sweep.csv.",
+    "Impaired has fewer subjects (93) so its correlations are noisier; weights are equalised in mean strength, and a permutation test quantifies whether the group differences exceed label noise.",
+    "The network-wide stag hunt belongs to the family of threshold/coordination games (as in Granovetter-type models); the new part here is the equilibrium-selection analysis and the atrophy-based integrity."
   ],
-  "scenarios": {
-    "C_uniform": {
-      "cascade_from_all_High": {
-        "frac_low_mean": 0.0,
-        "frac_mid_mean": 0.0,
-        "frac_high_mean": 1.0,
-        "frac_high_sd": 0.0,
-        "n_distinct_equilibria_reached": 1
-      },
-      "random_starts": {
-        "n_starts": 300,
-        "n_distinct_pure_NE": 1,
-        "potential_min": 345.60525445725614,
-        "potential_max": 345.60525445725614,
-        "best_NE_frac_high": 1.0,
-        "mean_frac_high_over_NE": 1.0
-      },
-      "potential_of_cascade_NE_mean": 345.6052544572561,
-      "buffering": {
-        "n_intrinsically_vulnerable": 0,
-        "n_collapsed": 0,
-        "n_rescued_by_neighbours": 0,
-        "n_spillover_collapse": 0
-      }
-    },
-    "C_atrophy": {
-      "cascade_from_all_High": {
-        "frac_low_mean": 0.0,
-        "frac_mid_mean": 0.24404761904761899,
-        "frac_high_mean": 0.755952380952381,
-        "frac_high_sd": 1.1102230246251565e-16,
-        "n_distinct_equilibria_reached": 1
-      },
-      "random_starts": {
-        "n_starts": 300,
-        "n_distinct_pure_NE": 3,
-        "potential_min": 237.17867694229892,
-        "potential_max": 237.21504670641798,
-        "best_NE_frac_high": 0.32142857142857145,
-        "mean_frac_high_over_NE": 0.33730158730158727
-      },
-      "potential_of_cascade_NE_mean": 238.33040904019043,
-      "buffering": {
-        "n_intrinsically_vulnerable": 71,
-        "n_collapsed": 41,
-        "n_rescued_by_neighbours": 30,
-        "n_spillover_collapse": 0
-      }
-    },
-    "I_uniform": {
-      "cascade_from_all_High": {
-        "frac_low_mean": 0.0,
-        "frac_mid_mean": 0.0,
-        "frac_high_mean": 1.0,
-        "frac_high_sd": 0.0,
-        "n_distinct_equilibria_reached": 1
-      },
-      "random_starts": {
-        "n_starts": 300,
-        "n_distinct_pure_NE": 1,
-        "potential_min": 345.5963473317099,
-        "potential_max": 345.5963473317099,
-        "best_NE_frac_high": 1.0,
-        "mean_frac_high_over_NE": 1.0
-      },
-      "potential_of_cascade_NE_mean": 345.59634733170986,
-      "buffering": {
-        "n_intrinsically_vulnerable": 0,
-        "n_collapsed": 0,
-        "n_rescued_by_neighbours": 0,
-        "n_spillover_collapse": 0
-      }
-    },
-    "I_atrophy": {
-      "cascade_from_all_High": {
-        "frac_low_mean": 0.0,
-        "frac_mid_mean": 0.2678571428571429,
-        "frac_high_mean": 0.7321428571428572,
-        "frac_high_sd": 1.1102230246251565e-16,
-        "n_distinct_equilibria_reached": 1
-      },
-      "random_starts": {
-        "n_starts": 300,
-        "n_distinct_pure_NE": 1,
-        "potential_min": 237.993805960942,
-        "potential_max": 237.993805960942,
-        "best_NE_frac_high": 0.39880952380952384,
-        "mean_frac_high_over_NE": 0.39880952380952384
-      },
-      "potential_of_cascade_NE_mean": 235.7874347248018,
-      "buffering": {
-        "n_intrinsically_vulnerable": 71,
-        "n_collapsed": 45,
-        "n_rescued_by_neighbours": 26,
-        "n_spillover_collapse": 0
-      }
-    }
-  },
-  "focal_subgames": {
-    "C_uniform": {
-      "players": [
-        "Left-Hippocampus",
-        "Right-Hippocampus"
-      ],
-      "payoff_grid_row=player1_col=player2": [
-        [
-          [
-            0.2257,
-            0.2257
-          ],
-          [
-            0.1693,
-            1.8896
-          ],
-          [
-            0.0,
-            2.5604
-          ]
-        ],
-        [
-          [
-            1.8701,
-            0.1693
-          ],
-          [
-            1.9265,
-            1.946
-          ],
-          [
-            1.8701,
-            2.7297
-          ]
-        ],
-        [
-          [
-            2.5345,
-            0.0
-          ],
-          [
-            2.7037,
-            1.8896
-          ],
-          [
-            2.7602,
-            2.7861
-          ]
-        ]
-      ],
-      "pure_NE": [
-        [
-          "High",
-          "High"
-        ]
-      ],
-      "all_NE_incl_mixed": [
-        {
-          "p1": [
-            0.0,
-            0.0,
-            1.0
-          ],
-          "p2": [
-            0.0,
-            0.0,
-            1.0
-          ],
-          "u1": 2.7602,
-          "u2": 2.7861
-        }
-      ],
-      "three_player_subgame": {
-        "players": [
-          "Left-Hippocampus",
-          "Right-Hippocampus",
-          "lh_G_occipit-temp_med-Parahippocampal_part"
-        ],
-        "n_profiles": 27,
-        "pure_NE": [
-          [
-            "High",
-            "High",
-            "High"
-          ]
-        ]
-      }
-    },
-    "I_atrophy": {
-      "players": [
-        "Left-Hippocampus",
-        "Right-Hippocampus"
-      ],
-      "payoff_grid_row=player1_col=player2": [
-        [
-          [
-            0.1985,
-            0.1985
-          ],
-          [
-            0.1489,
-            1.4334
-          ],
-          [
-            0.0,
-            0.4919
-          ]
-        ],
-        [
-          [
-            1.7585,
-            0.1489
-          ],
-          [
-            1.8081,
-            1.483
-          ],
-          [
-            1.7585,
-            0.6407
-          ]
-        ],
-        [
-          [
-            1.0302,
-            0.0
-          ],
-          [
-            1.179,
-            1.4334
-          ],
-          [
-            1.2286,
-            0.6903
-          ]
-        ]
-      ],
-      "pure_NE": [
-        [
-          "Mid",
-          "Mid"
-        ]
-      ],
-      "all_NE_incl_mixed": [
-        {
-          "p1": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "p2": [
-            0.0,
-            1.0,
-            0.0
-          ],
-          "u1": 1.8081,
-          "u2": 1.483
-        }
-      ],
-      "three_player_subgame": {
-        "players": [
-          "Left-Hippocampus",
-          "Right-Hippocampus",
-          "lh_G_occipit-temp_med-Parahippocampal_part"
-        ],
-        "n_profiles": 27,
-        "pure_NE": [
-          [
-            "Mid",
-            "Mid",
-            "Mid"
-          ]
-        ]
-      }
-    }
-  },
-  "collapsed_regions_in_disease_scenario(I_atrophy)": {
-    "lh_G_frontal_middle": 1.0,
-    "lh_G_insular_short": 1.0,
-    "lh_G_occipital_superior": 1.0,
-    "lh_G_occipit-temp_med-Parahippocampal_part": 1.0,
-    "lh_G_parietal_inferior-Angular_part": 1.0,
-    "lh_G_parietal_inferior-Supramarginal_part": 1.0,
-    "lh_G_parietal_superior": 1.0,
-    "lh_G_precuneus": 1.0,
-    "lh_G_temporal_inferior": 1.0,
-    "lh_G_temporal_middle": 1.0,
-    "lh_G_temp_sup-Lateral_aspect": 1.0,
-    "lh_Lat_Fissure-ant_sgt-ramus_vertical": 1.0,
-    "lh_Pole_temporal": 1.0,
-    "lh_S_occipital_superior_and_transversalis": 1.0,
-    "lh_S_occipito-temporal_medial_and_S_Lingual": 1.0,
-    "lh_S_orbital_lateral": 1.0,
-    "lh_S_postcentral": 1.0,
-    "lh_S_subcentral_post": 1.0,
-    "lh_S_subparietal": 1.0,
-    "lh_S_temporal_inferior": 1.0,
-    "lh_S_temporal_superior": 1.0,
-    "lh_S_temporal_transverse": 1.0,
-    "rh_G_occipit-temp_med-Parahippocampal_part": 1.0,
-    "rh_G_parietal_inferior-Supramarginal_part": 1.0,
-    "rh_G_parietal_superior": 1.0
-  },
-  "n_collapsed_regions_in_disease_scenario": 45,
   "files": [
     "payoff_matrix.csv",
-    "equilibria_summary.csv",
-    "equilibria_sweep.csv",
-    "node_equilibrium.csv",
-    "resilience_curve.png",
-    "contagion_comparison.csv",
-    "contagion_curve.png"
+    "payoff_matrix_limbic4.csv",
+    "node_coalition.csv",
+    "coalition_sweep.csv",
+    "stag_hunt_summary.png"
   ]
 }

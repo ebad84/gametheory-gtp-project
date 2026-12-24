@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from phase1 import residualize, design, pairwise_corr
-from phase2 import Game, K, LEVELS
+from baseline_levels import Game, K, LEVELS
 
 root = Path(__file__).resolve().parents[1] / "outputs"
 df = pd.read_csv(root / "feature_table.csv", index_col=0)
