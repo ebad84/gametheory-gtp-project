@@ -1,19 +1,213 @@
-# GTP Final Project — Brain Network Games on OASIS
+# پروژه پایانی نظریه بازی‌ها و تحلیل گراف — شبکه‌های مغزی و تعادل نش
 
-Game Theory & Graph Analysis course project. See [PLAN.md](PLAN.md) for the full plan and TODO list.
+**دانشجو:** محمدرضا عباداله — `40323115132`
+**مخزن:** <https://github.com/ebad84/gametheory-gtp-project>
+**فایل تحویلی نهایی:** `GTP_Ebadollah_40323115132.zip`
 
-## Setup
+پروژه دوفازی روی داده‌های MRI مطالعه OASIS: در فاز اول از خروجی‌های FreeSurfer یک گراف همبستگی مغزی با **۱۶۸ گره** می‌سازیم و در فاز دوم روی این گراف یک بازی چندنفره **شکار گوزن (Stag Hunt)** تعریف، حل و تحلیل می‌کنیم.
+
+---
+
+## نتیجه در یک نگاه
+
+| بخش | نتیجه |
+|---|---|
+| داده | ۴۲۴ سوژه → حذف ۱۹ اسکن تکراری `MR2` → ۲۲۵ سوژه دارای برچسب CDR: **Control ۱۳۲ نفر** (`CDR=0`) و **Impaired ۹۳ نفر** (`CDR≥0.5`) |
+| گراف فاز ۱ | ۱۶۸ گره (۱۵۴ ناحیه قشری + ۱۴ ساختار زیرقشری)، **۱۱۲۲ یال** در هر گروه، آستانه `|r|` برابر ۰.۲۶۷ (Control) و ۰.۳۲۷ (Impaired) |
+| بیشترین آتروفی | هیپوکامپ راست (d=0.93)، آمیگدال راست (0.915)، هیپوکامپ چپ (0.864)، پاراهیپوکامپ راست (0.862)، آمیگدال چپ (0.84) |
+| بازی فاز ۲ | شکار گوزن: هر ناحیه `Stag` (تکیه بر شبکه) یا `Hare` (مستقل)؛ بازی پتانسیل دقیق با خطای عددی `3e-14` |
+| جدول پرداخت | زوج هیپوکامپ: تعادل‌های خالص `(Stag,Stag)` و `(Hare,Hare)`؛ `Stag-Stag` هم پرداخت‌غالب و هم ریسک‌غالب؛ `p* = 0.4` (Control) و `0.455` (Impaired) |
+| کل شبکه | بزرگ‌ترین ائتلاف Stag: **۱۳۴** (Control) و **۱۴۱** (Impaired) از ۱۶۸؛ از ۳۰۰ شروع تصادفی به ترتیب ۸ و ۱۵ تعادل متمایز |
+| آزمون جایگشت | تفاوت ائتلاف `−7` با `p = 0.58` و تفاوت جفت‌شدگی هیپوکامپ‌ها `0.024` با `p = 0.68` → **معنادار نیست**؛ ادعای بالینی نمی‌کنیم |
+
+---
+
+## ساختار مخزن
+
 ```
+gametheory-gtp-project/
+├── code/
+│   ├── common.py            # پارسر stats فری‌سرفر و توابع مشترک
+│   ├── phase1.py            # فاز ۱: پارس، residualسازی، همبستگی، FDR، گراف، تصویر، همسایگی
+│   ├── phase2.py            # فاز ۲ اصلی: بازی شکار گوزن، تعادل نش، جاروب η، آزمون جایگشت
+│   ├── baseline_levels.py   # مدل پایه سه‌سطحی (نسخه قبلی فاز ۲، برای مقایسه)
+│   ├── toy_example.py       # مثال سه‌نفره با اعداد واقعی (متفاوت از مثال استاد)
+│   ├── examples5.py         # پنج بازی جایگزین روی داده واقعی مغز
+│   └── hardware_examples.py # شش مثال با پروتکل‌های سخت‌افزاری (UART/CAN/I2C/SPI/باس/SPI)
+├── outputs/
+│   ├── graph.png / graph_neighbors.txt                 # خروجی اصلی فاز ۱ (Control)
+│   ├── graph_impaired.png / graph_neighbors_impaired.txt
+│   ├── graph_edges.csv / graph_stats.json / node_atrophy.csv / feature_table.csv
+│   ├── payoff_matrix.csv                               # خروجی اصلی فاز ۲ (۲×۲ زوج هیپوکامپ)
+│   ├── payoff_matrix_limbic4.csv                       # زیربازی ۴ نفره لیمبیک (۱۶ پروفایل)
+│   ├── game_output.json                                # خروجی ساختاریافته کامل فاز ۲
+│   ├── equilibria_summary.csv / node_coalition.csv / coalition_sweep.csv
+│   ├── stag_hunt_summary.png
+│   ├── baseline_*                                      # خروجی‌های مدل پایه سه‌سطحی
+│   ├── toy_example_profiles.csv / examples5.json / hardware_examples.json
+├── docs/
+│   ├── video_script.md      # اسکریپت ویدیوی زمان‌بندی‌شده (~۲۲ دقیقه)
+│   ├── DELIVERY_FA.md       # راهنمای تحویل و چک‌لیست نمره‌دهی
+│   ├── GTP_Presentation.pptx # ارائه کامل (ساخته‌شده با اسکریپت پاورپوینت)
+│   ├── report/build_report.py  # اسکریپت ساخت گزارش PDF
+│   ├── GTP_Project_Report.pdf  # گزارش ۱۱ صفحه‌ای تم زمردی (اختیاری/مکمل)
+│   ├── EXPLANATION.md / EXAMPLES.md / HARDWARE_EXAMPLES.md
+├── scripts/
+│   └── build_submission.py  # اعتبارسنجی و ساخت ZIP تحویلی
+├── PLAN.md                  # پلن جزئی، تصمیم‌های طراحی و TODO
+├── requirements.txt
+└── data/                    # داده خام OASIS (در گیت نیست؛ باید جداگانه باز شود)
+```
+
+---
+
+## راه‌اندازی
+
+پیش‌نیاز: Python 3.10+ (تست‌شده روی 3.10.10).
+
+```bash
 pip install -r requirements.txt
-ln -s /path/to/unzipped/OASIS4students data   # or pass --data-dir
-python code/phase1.py
-python code/phase2.py   # Stag Hunt game (needs outputs/ from phase1; ~2.5 min with permutation test)
-python code/baseline_levels.py   # earlier 3-level model, kept for comparison
 ```
 
-## Push to GitHub (run on your own machine)
+**داده:** فایل `OASIS4students.zip` را در پوشه `data/` کنار پروژه باز کنید تا ساختار زیر ایجاد شود:
+
 ```
-git remote add origin https://github.com/<user>/<repo>.git
-git branch -M main
-git push -u origin main
+data/
+├── oasis_cross-sectional.csv
+├── oasis_cross-sectional-reliability-*.xlsx
+└── stats_OAS1_XXXX_MR1/
+    ├── aseg.stats
+    ├── lh.aparc.a2005s.stats
+    ├── rh.aparc.a2005s.stats
+    ├── lh.aparc.stats
+    ├── rh.aparc.stats
+    └── *.ctab
 ```
+
+`data/` در `.gitignore` است و داخل ZIP تحویلی هم نیست (حجم زیاد). اگر داده را جای دیگری گذاشته‌اید از `--data-dir` استفاده کنید.
+
+---
+
+## اجرا
+
+از ریشه پروژه:
+
+```bash
+# فاز ۱: ساخت جدول ویژگی، گراف‌ها، تصویرها و فایل همسایگی (چند ثانیه)
+python code/phase1.py --data-dir data
+
+# فاز ۲ اصلی: بازی شکار گوزن + آزمون جایگشت ۱۵۰ باره (حدود ۲.۵ دقیقه)
+python code/phase2.py
+
+# مدل‌های کمکی (نیازمند خروجی‌های فاز ۱ هستند)
+python code/baseline_levels.py
+python code/toy_example.py
+python code/examples5.py
+python code/hardware_examples.py
+```
+
+- خروجی‌ها به‌طور پیش‌فرض در `outputs/` نوشته می‌شوند (`--out-dir` هم دارد).
+- برای اجرای سریع‌تر فاز ۲ بدون آزمون جایگشت: `python code/phase2.py --permutations 0`.
+- برای تغییر پارامترها: `--eta 0.4 --phi 0.5 --density 0.08 --fdr 0.05 --random-starts 300 --seed 11`.
+
+---
+
+## روش کار
+
+### فاز ۱ — ساخت گراف (`code/phase1.py`)
+
+1. **گره‌ها (D1):** ۱۵۴ ناحیه قشری از `aparc.a2005s` (اطلس ریزتر) + ۱۴ ساختار زیرقشری از `aseg.stats` (تالاموس، کودیت، پوتامن، پالیدوم، هیپوکامپ، آمیگدال، آکومبنس در دو نیمکره) = ۱۶۸ گره.
+2. **ویژگی (D2):** قشر: `GrayVol`؛ زیرقشر: `Volume_mm3`. ستون `ThickAvg` هم در جدول ذخیره می‌شود ولی در گراف اصلی استفاده نشد.
+3. **کنترل مخدوش‌کننده‌ها (D3):** حذف اثر Age، Age²، Sex و eTIV با رگرسیون خطی جداگانه برای هر ناحیه و گرفتن residual.
+4. **یال (D4):** همبستگی پیرسون residualها، **علامت‌دار و وزن‌دار** (`w = r`).
+5. **آستانه (D5):** فقط یال‌های با `q < 0.05` پس از تصحیح FDR (Benjamini–Hochberg) و سپس ۸٪ برتر از نظر `|r|` (چگالی هدف ۸٪).
+6. **گروه‌ها (D6):** Control = `CDR=0`، Impaired = `CDR≥0.5`؛ ۱۹ اسکن تکراری `MR2` و ۱۸۰ سوژه بدون CDR حذف شدند.
+7. **گراف اصلی تحویلی (D7):** گراف Control برای `graph.png` و `graph_neighbors.txt`؛ گراف Impaired و آمار کامل هم ذخیره شده‌اند.
+
+**صادقانه:** در هر گراف از ۱۱۲۲ یال، ۱۱۲۰ یال مثبت و فقط **۲ یال منفی** است؛ پس بخش «رقابت» در داده واقعی بسیار کم‌رنگ است. همچنین همبستگی ساختاری بین افراد به معنی اتصال عملکردی مستقیم نیست.
+
+### فاز ۲ — بازی شکار گوزن (`code/phase2.py`)
+
+| مؤلفه | تعریف |
+|---|---|
+| **بازیکنان** | هر ۱۶۸ ناحیه مغزی؛ جدول‌های پرداخت برای زوج هیپوکامپ و زیربازی ۴ نفره لیمبیک |
+| **استراتژی‌ها** | `Stag` (تکیه بر شبکه) یا `Hare` (مستقل) |
+| **پیامدها** | هر پروفایل `s ∈ {Stag,Hare}^N` → بردار پرداخت و ائتلاف گوزن `{i : s_i=Stag}` |
+| **مطلوبیت** | `u_i(Hare) = h` و `u_i(Stag) = Σ_j A_ij s_j` |
+
+که در آن:
+
+```
+A_ij = w_ij · g_i · g_j        (w_ij = وزن مثبت یال، هم‌مقیاس‌شده بین دو گروه)
+g_i  = 1 − φ · d_i⁺ / max(d⁺)  (یکپارچگی ناحیه؛ d = اندازه اثر آتروفی Cohen's d)
+h    = η × میانه قدرت Stag در گراف Control
+پارامترها: η = 0.4 ، φ = 0.5
+```
+
+**بازی پتانسیل دقیق:** `Φ(s) = ½ sᵀ A s − h Σ s`؛ پس تعادل نش خالص وجود دارد و best-response همگرا می‌شود. صحت اتحاد پتانسیل عددی تست شد (`max_abs_error = 3.04e-14`) و همه تعادل‌های گزارش‌شده با بررسی انحراف یک‌جانبه تأیید شدند.
+
+**جدول پرداخت ۲×۲ زوج هیپوکامپ (Control):**
+
+| HL ↓ / HR → | Stag | Hare |
+|---|---|---|
+| **Stag** | (1 , 1) | (0 , 0.4) |
+| **Hare** | (0.4 , 0) | (0.4 , 0.4) |
+
+در Impaired فقط خانه `(Stag,Stag)` به `(0.8794 , 0.8794)` تغییر می‌کند. در هر دو گروه `(Stag,Stag)` و `(Hare,Hare)` تعادل خالص‌اند؛ `p*` (احتمال لازم برای Stag زدن) برابر ۰.۴ در Control و ۰.۴۵۵ در Impaired است.
+
+**نکته دقیق درباره کل شبکه:** بزرگ‌ترین ائتلاف Stag (۱۳۴ در Control و ۱۴۱ در Impaired) از تکرار یکنوا از حالت «همه Stag» به‌دست می‌آید. از ۳۰۰ شروع تصادفی، هیچ‌کدام به همان تعادل بزرگ نرسیدند و بهترین تعادل پیدا‌شده اندازه ۱۲۷ (Control) و ۱۳۵ (Impaired) داشت. تفاوت «بزرگ‌ترین تعادل از نظر شمول» و «تعادل با بیشترین پتانسیل» در `game_output.json` گزارش شده است.
+
+---
+
+## خروجی‌های اصلی
+
+| فایل | توضیح |
+|---|---|
+| `outputs/graph.png` | تصویر گراف Control (۱۶۸ گره، ۱۱۲۲ یال) |
+| `outputs/graph_neighbors.txt` | لیست همسایگی ۱۶۸ گره با فرمت `Node: n1, n2, ...` |
+| `outputs/payoff_matrix.csv` | جدول پرداخت ۲×۲ زوج هیپوکامپ برای هر دو گروه |
+| `outputs/game_output.json` | تعریف کامل بازی، جدول‌ها، تعادل‌ها، آزمون جایگشت، محدودیت‌ها |
+| `outputs/payoff_matrix_limbic4.csv` | ۱۶ پروفایل زیربازی ۴ نفره لیمبیک و تعادل‌های آن |
+| `outputs/stag_hunt_summary.png` | نمودار جاروب η و آستانه باور `p*` |
+| `outputs/graph_stats.json` | آمار کامل گراف‌ها، آستانه‌ها، آتروفی و اشتراک یال‌ها |
+
+---
+
+## تحویل نهایی و گیت‌هاب
+
+راهنمای کامل در [`docs/DELIVERY_FA.md`](docs/DELIVERY_FA.md) است. خلاصه:
+
+1. ویدیو را طبق `docs/video_script.md` ضبط کنید و با نام `video.mp4` در ریشه پروژه بگذارید.
+2. ZIP تحویلی را بسازید:
+   ```bash
+   python scripts/build_submission.py
+   ```
+   خروجی: `GTP_Ebadollah_40323115132.zip` شامل `code/`، `outputs/` و `video.mp4` (پوشه ریشه هم‌نام ZIP).
+   برای تست بدون ویدیو: `python scripts/build_submission.py --check-only`.
+3. برای انتشار روی گیت‌هاب (ریپو `ebad84/gametheory-gtp-project`):
+   ```bash
+   git push -u origin main
+   ```
+   remote از قبل تنظیم شده است. توکن (PAT) را در چت، کد یا فایل‌ها قرار ندهید.
+
+---
+
+## مستندات و ارائه
+
+- **`docs/video_script.md`:** اسکریپت ویدیوی زمان‌بندی‌شده (~۲۲ دقیقه، زیر سقف ۳۰ دقیقه).
+- **`docs/GTP_Presentation.pptx`:** اسلایدهای کامل ارائه (ساخته‌شده با `docs/build_presentation.py`).
+- **`docs/GTP_Project_Report.pdf`:** گزارش ۱۱ صفحه‌ای با تم زمردی (مکمل، در ZIP تحویلی نیست).
+- **`docs/EXPLANATION.md`:** توضیح ساده و قدم‌به‌قدم پروژه و مثال متفاوت از مثال استاد.
+- **`docs/EXAMPLES.md`:** پنج بازی جایگزین (رقابت، سرایت، تلاش پیوسته، مجموع‌صفر، شاپلی).
+- **`docs/HARDWARE_EXAMPLES.md`:** شش مثال با پروتکل‌های سخت‌افزاری برای شهود.
+
+---
+
+## محدودیت‌ها (صادقانه)
+
+- همبستگی‌ها **ساختاری** (بین افراد) هستند، نه اتصال عملکردی مستقیم.
+- گروه Impaired فقط ۹۳ نفر است؛ همبستگی‌هایش نویزی‌تر و قدرمطلقشان بزرگ‌تر است، به همین دلیل آستانه Impaired بالاتر شد.
+- فقط ۲ یال منفی از ۱۱۲۲ یال داریم؛ پس جنبه رقابت در داده کم‌اثر است.
+- `η`، `φ`، چگالی ۸٪ و `h` انتخاب‌های مدل‌سازی هستند؛ جاروب `η` در `coalition_sweep.csv` حساسیت را نشان می‌دهد.
+- آزمون جایگشت تفاوت دو گروه را معنادار نشان نداد (`p = 0.58` و `p = 0.68`)؛ این پروژه یک **مدل‌سازی و تحلیل** است، نه ادعای بالینی.
+- مدل شبکه‌ای شکار گوزن از نظر ریاضی در خانواده بازی‌های آستانه‌ای/هماهنگی است؛ تمرکز نوآورانه ما روی انتخاب تعادل و ریسک‌غالب، یکپارچگی وابسته به آتروفی، آستانه باور `p*` و آزمون جایگشت است.
