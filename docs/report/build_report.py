@@ -53,7 +53,7 @@ cover = '''<div class="page cover">
 <div class="tag">پروژه پایانی · نظریه بازی‌ها و تحلیل گراف</div>
 <div class="t"><h1>شبکه‌های مغزی<br>و تعادل نش</h1><div class="bar"></div>
 <div class="sub">از داده‌های MRI مطالعه OASIS تا گراف همبستگی و بازی هماهنگی شبکه‌ای؛ شرح کامل کار، نتایج و یک مثال متفاوت از مثال استاد</div></div>
-<div class="meta"><div><b>۱۶۸</b>ناحیه مغزی (گره)</div><div><b>۴۲۴</b>سوژه MRI</div><div><b>۲</b>فاز + ویدیو</div><div><b>۳</b>سطح استراتژی</div></div>
+<div class="meta"><div><b>۱۶۸</b>ناحیه مغزی (گره)</div><div><b>۴۲۴</b>سوژه MRI</div><div><b>۲</b>فاز + ویدیو</div><div><b>۲</b>استراتژی: گوزن / خرگوش</div></div>
 </div>'''
 
 p2 = page(2,"","""
@@ -133,41 +133,65 @@ p5 = page(5,"","""
 ""","فاز اول","tight")
 
 p6 = page(6,"","""
-<h1>فاز ۲: چهار مؤلفه بازی</h1>
-<div class="cards"><div class="card"><h3>۱. بازیکنان</h3>هر یک از ۱۶۸ گره گراف یک بازیکن است. همسایه‌های هر بازیکن همان یال‌های گراف فاز اول‌اند.</div>
-<div class="card"><h3>۲. استراتژی‌ها</h3>سطح یکپارچگی/فعالیت ناحیه: <span class="l">Low=0</span>، <span class="l">Mid=1</span>، <span class="l">High=2</span>.</div></div>
-<div class="cards"><div class="card"><h3>۳. پیامدها</h3>هر پروفایل <span class="l">s=(s1,…,sN)</span> یک پیامد است: پرداخت هر ناحیه، مقدار پتانسیل و سهم نواحی در هر سطح.</div>
-<div class="card"><h3>۴. مطلوبیت</h3>ترکیب «هماهنگی با همسایه‌ها» و «هزینه متابولیک» (فرمول پایین).</div></div>
+<h1>فاز ۲: بازی «شکار گوزن»</h1>
+<p>دو شکارچی را تصور کن. <b>گوزن</b> شکار بزرگ است ولی فقط اگر دیگری هم همراه شود؛ <b>خرگوش</b> کوچک است ولی تضمین‌شده. در مغز: هر ناحیه یا «به شبکه تکیه می‌کند» (Stag) یا «مستقل کار می‌کند» (Hare). سؤال اصلی: <b>کدام تعادل انتخاب می‌شود؟</b> همکاری پرسود ولی پرریسک، یا استقلال امن ولی کم‌سود؟</p>
+<div class="cards"><div class="card"><h3>۱. بازیکنان</h3>نواحی مغز؛ برای جدول پرداخت: زوج هیپوکامپ چپ/راست و زیربازی ۴ نفره لیمبیک (هیپوکامپ‌ها و آمیگدال‌ها).</div>
+<div class="card"><h3>۲. استراتژی‌ها</h3><span class="l">Stag</span> (تکیه بر شبکه) یا <span class="l">Hare</span> (مستقل).</div></div>
+<div class="cards"><div class="card"><h3>۳. پیامدها</h3>هر پروفایل، بردار پرداخت‌ها و «ائتلاف گوزن» (نواحی Stag) را می‌دهد.</div>
+<div class="card"><h3>۴. مطلوبیت</h3>خرگوش همیشه <span class="l">h</span> می‌دهد؛ گوزن فقط با همسایگان Stag پرداخت می‌گیرد.</div></div>
 <h2>فرمول مطلوبیت</h2>
-<div class="f">u_i(s) = λ · Σ_j w_ij · κ(s_i, s_j) + b·s_i − c_i·s_i²<br><span style="font-size:10.5pt">κ(a,b) = 1 − (a−b)² / 4</span></div>
+<div class="f">u_i(Hare) = h<br>u_i(Stag) = Σ_j A_ij · s_j  ،  A_ij = w_ij · g_i · g_j</div>
 <ul>
-<li><span class="l">w_ij</span>: وزن علامت‌دار یال (همبستگی)؛ مثبت = پاداش هماهنگی، منفی = پاداش ناهماهنگی.</li>
-<li><span class="l">κ</span>: شباهت دو سطح؛ ۱ اگر برابر، ۰٫۷۵ اگر یک پله فاصله، ۰ اگر دو پله.</li>
-<li><span class="l">b·s_i</span>: سود ذاتی فعالیت؛ <span class="l">c_i·s_i²</span>: هزینه غیرخطی.</li>
-<li>هزینه: <span class="l">c_i = c0 + α·max(d_i, 0)</span> که <span class="l">d_i</span> اندازه اثر atrophy ناحیه است؛ نواحی آسیب‌پذیر هزینه بیشتری دارند.</li>
-<li>پارامترهای اصلی: <span class="l">λ=0.30</span>، <span class="l">b=1</span>، <span class="l">c0=0.15</span>، <span class="l">α=0.6</span>.</li></ul>
-<div class="ok"><b>بازی پتانسیل:</b> چون κ و وزن‌ها متقارن‌اند، تابع <span class="l">Φ(s) = λΣ_{i&lt;j} w_ij κ + Σ_i (b s_i − c_i s_i²)</span> پتانسیل دقیق است. نتیجه: <b>تعادل نش خالص حتماً وجود دارد</b> و best-response همگرا می‌شود. خطای عددی تست اتحاد پتانسیل حدود <span class="l">5e-14</span> بود.</div>
-<h2>روش یافتن تعادل</h2>
-<ul><li>روی کل گراف: best-response ناهمزمان از ۳۰۰ شروع تصادفی و ۲۰ ترتیب به‌روزرسانی؛ هر تعادل با بررسی انحراف یک‌جانبه تأیید شد.</li>
-<li>روی زیربازی کوچک: شمارش کامل همه پروفایل‌ها و support enumeration برای تعادل مختلط.</li></ul>
+<li><span class="l">w_ij</span>: وزن مثبت یال (همبستگی) از گراف فاز ۱.</li>
+<li><span class="l">g_i = 1 − φ·d_i⁺/max(d⁺)</span>: «یکپارچگی» ناحیه؛ هر چه atrophy بیشتر، یکپارچگی کمتر.</li>
+<li><span class="l">h = η × میانه قدرت Stag (Control)</span> با <span class="l">η = 0.4</span> و <span class="l">φ = 0.5</span>.</li></ul>
+<div class="ok"><b>بازی پتانسیل:</b> <span class="l">Φ(s) = ½·sᵀAs − h·Σs</span> پتانسیل دقیق است؛ پس <b>تعادل نش خالص وجود دارد</b> و best-response همگرا می‌شود (خطای عددی <span class="l">3e-14</span>). برای زوج ۲×۲، تعادل با پتانسیل بیشتر همان تعادل <b>ریسک‌غالب</b> است.</div>
+<h2>چرا شکار گوزن؟</h2>
+<p>در مثال استاد هر دو تعادل (H,H) و (L,L) «یکسان خوب» بودند. اینجا دو تعادل با <b>ماهیت متفاوت</b> داریم: Stag-Stag پرسود ولی پرریسک و Hare-Hare امن ولی کم‌سود؛ و سؤال «کدام انتخاب می‌شود» معنای بالینی دارد: ناحیه آسیب‌دیده زودتر به استقلال امن پناه می‌برد.</p>
 ""","فاز دوم","tight")
 
 p7 = page(7,"","""
-<h1>نتایج روی کل گراف</h1>
-<p>سناریو چهارگانه: گراف (Control/Impaired) × هزینه (یکنواخت/براساس atrophy). شروع از حالت سالم «همه High» و رسیدن به تعادل با best-response.</p>
-<table><tr><th>گراف</th><th>هزینه</th><th>High</th><th>Mid</th><th>ذاتاً آسیب‌پذیر</th><th>نجات با همسایه</th><th>فروپاشیده</th></tr>
-<tr><td>Control</td><td>یکنواخت</td><td>۱۰۰٪</td><td>۰</td><td>۰</td><td>۰</td><td>۰</td></tr>
-<tr><td>Impaired</td><td>یکنواخت</td><td>۱۰۰٪</td><td>۰</td><td>۰</td><td>۰</td><td>۰</td></tr>
-<tr class="hl"><td>Control</td><td>atrophy</td><td>۷۵٫۶٪</td><td>۲۴٫۴٪</td><td>۷۱</td><td>۳۰</td><td>۴۱</td></tr>
-<tr class="hl"><td>Impaired</td><td>atrophy</td><td>۷۳٫۲٪</td><td>۲۶٫۸٪</td><td>۷۱</td><td>۲۶</td><td>۴۵</td></tr></table>
-<img class="fig" src="resilience_curve.png" style="width:128mm">
-<p style="font-size:9.8pt;text-align:center">پایداری حالت High در برابر قدرت جفت‌شدگی λ</p>
-<div class="cards"><div class="card"><h3>نقطه چرخش جفت‌شدگی</h3>حداقل λ برای ماندن ۷۵٪ نواحی روی <span class="l">High</span>: <span class="l">Control ≈ 0.30</span> و <span class="l">Impaired ≈ 0.35</span>؛ یعنی گراف بیمار جفت‌شدگی بیشتری می‌خواهد.</div>
-<div class="card"><h3>تفسیر بالینی</h3>نواحی با atrophy زیاد (هیپوکامپ، آمیگدال، پاراهیپوکامپ) تنها پایدار نمی‌مانند؛ بقایشان به همسایه‌ها وابسته است.</div></div>
-<div class="note"><b>هشدار:</b> تفاوت Control و Impaired کوچک است و به λ و نرمال‌سازی وزن‌ها حساس است (منحنی‌ها یکدیگر را قطع می‌کنند). با وزن‌های خام، گروه Impaired به‌خاطر <span class="l">|r|</span> بزرگ‌تر در نمونه کوچک‌تر حتی «مقاوم‌تر» دیده می‌شود. پس این بخش یک <b>مدل‌سازی</b> است، نه مدرک بالینی.</div>
-""","فاز دوم")
+<h1>زوج هیپوکامپ: جدول پرداخت و تعادل</h1>
+<p>واحد پرداخت‌ها: پرداخت Stag-Stag گروه Control = ۱. (<span class="l">h = 0.4</span> یعنی امن‌ترین انتخاب ۴۰٪ پرداخت همکاری کامل را می‌دهد.)</p>
+<h2>جدول پرداخت Control</h2>
+<table dir="ltr"><tr><th>HL ↓ / HR →</th><th>Stag</th><th>Hare</th></tr>
+<tr><td><b>Stag</b></td><td style="background:#a7f3d0;font-weight:700">(1 , 1)</td><td>(0 , 0.4)</td></tr>
+<tr><td><b>Hare</b></td><td>(0.4 , 0)</td><td style="background:#a7f3d0;font-weight:700">(0.4 , 0.4)</td></tr></table>
+<h2>جدول پرداخت Impaired</h2>
+<table dir="ltr"><tr><th>HL ↓ / HR →</th><th>Stag</th><th>Hare</th></tr>
+<tr><td><b>Stag</b></td><td style="background:#a7f3d0;font-weight:700">(0.879 , 0.879)</td><td>(0 , 0.4)</td></tr>
+<tr><td><b>Hare</b></td><td>(0.4 , 0)</td><td style="background:#a7f3d0;font-weight:700">(0.4 , 0.4)</td></tr></table>
+<p style="font-size:9.6pt">خانه‌های سبز = تعادل‌های نش خالص: <span class="l">(Stag, Stag)</span> و <span class="l">(Hare, Hare)</span>.</p>
+<table><tr><th>شاخص</th><th>Control</th><th>Impaired</th></tr>
+<tr><td>تعادل‌های خالص</td><td>Stag-Stag، Hare-Hare</td><td>Stag-Stag، Hare-Hare</td></tr>
+<tr><td>آستانه باور <span class="l">p*</span></td><td>۰٫۴۰</td><td>۰٫۴۵۵</td></tr>
+<tr><td>افت انحراف Stag-Stag</td><td>۰٫۶۰</td><td>۰٫۴۸</td></tr>
+<tr><td>افت انحراف Hare-Hare</td><td>۰٫۴۰</td><td>۰٫۴۰</td></tr>
+<tr><td>تعادل ریسک‌غالب</td><td>Stag-Stag</td><td>Stag-Stag</td></tr></table>
+<div class="ok"><b>معنی p*:</b> برای انتخاب Stag باید حداقل <b>۴۰٪</b> (Control) یا <b>۴۵٫۵٪</b> (Impaired) مطمئن باشی که ناحیه دیگر هم Stag می‌زند. با بزرگ‌شدن سود امن <span class="l">η</span>، تعادل ریسک‌غالب برای Impaired از <span class="l">η &gt; 0.44</span> و برای Control از <span class="l">η &gt; 0.50</span> به Hare-Hare می‌پرد.</div>
+<h2>زیربازی ۴ نفره لیمبیک</h2>
+<p>هیپوکامپ‌ها و آمیگدال‌ها (۱۶ پروفایل، <span class="l">payoff_matrix_limbic4.csv</span>): در هر دو گروه تعادل‌ها <span class="l">SSSS</span> و <span class="l">HHHH</span> هستند و پتانسیل بیشینه مال <span class="l">SSSS</span> است.</p>
+""","فاز دوم","tight")
 
 p8 = page(8,"","""
+<h1>تعادل روی کل شبکه و آزمون جایگشت</h1>
+<table><tr><th>شاخص (۱۶۸ بازیکن)</th><th>Control</th><th>Impaired</th></tr>
+<tr><td>بزرگ‌ترین ائتلاف Stag</td><td>۱۳۴</td><td>۱۴۱</td></tr>
+<tr><td>تعداد تعادل‌های متمایز (۳۰۰ شروع تصادفی)</td><td>۸</td><td>۱۵</td></tr>
+<tr><td>میانگین اندازه ائتلاف در تعادل‌ها</td><td>۱۲۴</td><td>۱۳۲</td></tr>
+<tr><td>همه‌Hare تعادل است؟ / همه‌Stag؟</td><td colspan="2">بله / خیر</td></tr></table>
+<img class="fig" src="stag_hunt_summary.png" style="width:150mm">
+<p style="font-size:9.6pt;text-align:center">چپ: اندازه ائتلاف با بزرگ‌شدن سود امن. راست: آستانه باور p* برای زوج هیپوکامپ.</p>
+<div class="cards"><div class="card"><h3>چه نواحی بیرون می‌مانند؟</h3>نواحی <b>کم‌ارتباط</b>، نه الزاماً آتروفی‌دار: میانگین d بیرون‌مانده‌ها ۰٫۱۹۵ در برابر ۰٫۳۱۲ درون ائتلاف. هر دو هیپوکامپ در ائتلاف می‌مانند؛ هاب‌ها از آسیب‌پذیری محافظت می‌کنند.</div>
+<div class="card"><h3>فروپاشی ناگهانی</h3>در گروه Impaired، برای <span class="l">η ≥ 0.85</span> ائتلاف یکباره به صفر می‌رسد؛ در Control تا ۶۶ ناحیه باقی می‌ماند.</div></div>
+<h2>آزمون جایگشت (۱۵۰ بار بُرزدن برچسب‌ها)</h2>
+<table><tr><th>آماره</th><th>مقدار مشاهده‌شده</th><th>p</th></tr>
+<tr><td>تفاوت اندازه ائتلاف (Control − Impaired)</td><td>−۷</td><td>۰٫۵۸</td></tr>
+<tr><td>تفاوت جفت‌شدگی هیپوکامپ‌ها</td><td>۰٫۰۲۴</td><td>۰٫۶۸</td></tr></table>
+<div class="note"><b>نتیجه صادقانه:</b> هیچ‌کدام از تفاوت‌های Control و Impaired از نویز برچسب‌ها بزرگ‌تر نیست؛ پس <b>ادعای بالینی نمی‌کنیم</b>. ارزش کار در چارچوب تحلیل و مفهوم انتخاب تعادل است. ضمن اینکه این بازی دودویی روی شبکه به خانواده مدل‌های آستانه‌ای شبیه است؛ تفاوت ما تمرکز بر ریسک‌غالب، یکپارچگی مبتنی بر atrophy و آزمون جایگشت است.</div>
+""","فاز دوم","tight")
+
+p9 = page(9,"","""
 <h1>مثال متفاوت از مثال استاد</h1>
 <p>یک زیربازی ۳ نفره با <b>همبستگی‌های واقعی</b> گروه Control: هیپوکامپ چپ (HL)، هیپوکامپ راست (HR) و پوتامن چپ (P). اسکریپت: <span class="l">code/toy_example.py</span>.</p>
 <table><tr><th></th><th>مثال استاد</th><th>مثال ما</th></tr>
@@ -195,7 +219,7 @@ p8 = page(8,"","""
 <p style="font-size:9.6pt">خانه‌های سبز = تعادل نش خالص: <span class="l">(Mid, Mid)</span> و <span class="l">(High, High)</span>.</p>
 ""","مثال متفاوت","tight")
 
-p9 = page(9,"","""
+p10 = page(10,"","""
 <h1>تفسیر مثال و بررسی صحت</h1>
 <div class="cards"><div class="card"><h3>شبکه تعادل می‌سازد</h3>بدون شبکه (<span class="l">λ=0</span>) فقط یک تعادل (M,M,M) داریم؛ با شبکه سه تعادل خودتقویت‌شونده پیدا می‌شود.</div>
 <div class="card"><h3>تعادل برتر</h3>(M,M,M) هم پتانسیل بیشینه دارد و هم برای هر سه بازیکن بهتر از دو تعادل دیگر است.</div>
@@ -218,12 +242,12 @@ p9 = page(9,"","""
 <div class="ok"><b>پیشنهاد برای ویدیو:</b> ابتدا مثال ۳ نفره را برای شهود بگو، سپس به گراف کامل برو و در پایان محدودیت‌ها را صریح بیان کن؛ این کار هم نمره توضیح را بالا می‌برد هم صادقانه است.</div>
 ""","نتیجه‌گیری")
 
-p10 = page(10,"","""
+p11 = page(11,"","""
 <h1>فایل‌ها، گیت و کارهای باقی‌مانده</h1>
 <h2>ساختار مخزن</h2>
-<div class="f" style="text-align:left;font-size:9.6pt;line-height:1.7">gtp-project/<br>├── PLAN.md · README.md · requirements.txt<br>├── code/ common.py · phase1.py · phase2.py · toy_example.py<br>├── outputs/ graph.png · graph_neighbors.txt · payoff_matrix.csv<br>│            game_output.json · equilibria_*.csv · resilience_curve.png<br>└── docs/ EXPLANATION.md</div>
+<div class="f" style="text-align:left;font-size:9.6pt;line-height:1.7">gtp-project/<br>├── PLAN.md · README.md · requirements.txt<br>├── code/ common.py · phase1.py · phase2.py (Stag Hunt)<br>│        baseline_levels.py · toy_example.py · examples5.py<br>├── outputs/ graph.png · graph_neighbors.txt · payoff_matrix.csv<br>│            payoff_matrix_limbic4.csv · game_output.json · stag_hunt_summary.png<br>└── docs/ EXPLANATION.md · EXAMPLES.md · HARDWARE_EXAMPLES.md</div>
 <h2>اجرای پروژه</h2>
-<div class="f" style="text-align:left;font-size:10pt">pip install -r requirements.txt<br>python code/phase1.py &amp;&amp; python code/phase2.py<br>python code/toy_example.py</div>
+<div class="f" style="text-align:left;font-size:10pt">pip install -r requirements.txt<br>python code/phase1.py &amp;&amp; python code/phase2.py<br>python code/baseline_levels.py &amp;&amp; python code/toy_example.py</div>
 <h2>انتشار روی گیت‌هاب</h2>
 <div class="f" style="text-align:left;font-size:10pt">git remote set-url origin https://github.com/ebad84/&lt;repo&gt;.git<br>git push -u origin main</div>
 <h2>چک‌لیست تحویل</h2>
@@ -238,7 +262,7 @@ p10 = page(10,"","""
 <div class="note"><b>نکته امنیتی:</b> توکن دسترسی گیت‌هاب (PAT) را در چت یا فایل‌ها قرار نده؛ فقط روی کامپیوتر خودت برای push استفاده کن.</div>
 ""","جمع‌بندی","tight")
 
-html = f'<html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}{p2}{p3}{p4}{p5}{p6}{p7}{p8}{p9}{p10}</body></html>'
+html = f'<html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}{p2}{p3}{p4}{p5}{p6}{p7}{p8}{p9}{p10}{p11}</body></html>'
 open('report.html','w').write(html)
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(); pg.goto('file:///home/claude/pdf/report.html'); pg.wait_for_timeout(500)
