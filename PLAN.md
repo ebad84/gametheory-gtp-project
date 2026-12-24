@@ -208,7 +208,7 @@ gtp-project/
 - [x] پنج مثال متفاوت (`code/examples5.py` + `docs/EXAMPLES.md`)
 - [x] مثال‌های پروتکل سخت‌افزاری (`code/hardware_examples.py` + `docs/HARDWARE_EXAMPLES.md`)
 - [ ] `README.md` با دستور اجرا
-- [ ] `docs/video_script.md` (اسکریپت ویدیو، زمان‌بندی‌شده)
+- [x] `docs/video_script.md` (اسکریپت ویدیو، زمان‌بندی‌شده ~۲۲ دقیقه)
 - [ ] ضبط `video.mp4` (توسط خودت)
 - [ ] ساخت زیپ نهایی (**فقط وقتی گفتی «زیپ کن»**)
 - [ ] push به گیت‌هاب (دستورها در README؛ توسط خودت)
