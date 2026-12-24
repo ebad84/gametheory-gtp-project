@@ -48,7 +48,7 @@ gametheory-gtp-project/
 ├── docs/
 │   ├── video_script.md      # اسکریپت ویدیوی زمان‌بندی‌شده (~۲۲ دقیقه)
 │   ├── DELIVERY_FA.md       # راهنمای تحویل و چک‌لیست نمره‌دهی
-│   ├── GTP_Presentation.pptx # ارائه کامل (ساخته‌شده با اسکریپت پاورپوینت)
+│   ├── PRESENTATION_FA.md   # توصیف/طرح کامل ارائه پاورپوینت (اسلایدبه‌اسلاید)
 │   ├── report/build_report.py  # اسکریپت ساخت گزارش PDF
 │   ├── GTP_Project_Report.pdf  # گزارش ۱۱ صفحه‌ای تم زمردی (اختیاری/مکمل)
 │   ├── EXPLANATION.md / EXAMPLES.md / HARDWARE_EXAMPLES.md
@@ -195,7 +195,7 @@ h    = η × میانه قدرت Stag در گراف Control
 ## مستندات و ارائه
 
 - **`docs/video_script.md`:** اسکریپت ویدیوی زمان‌بندی‌شده (~۲۲ دقیقه، زیر سقف ۳۰ دقیقه).
-- **`docs/GTP_Presentation.pptx`:** اسلایدهای کامل ارائه (ساخته‌شده با `docs/build_presentation.py`).
+- **`docs/PRESENTATION_FA.md`:** توصیف کامل ارائه پاورپوینت (۲۶ اسلاید، طراحی، محتوا و تصمیم‌های باز). اسکریپت ساخت `docs/build_presentation.py` و فایل `docs/GTP_Presentation.pptx` در مرحله بعد و پس از تأیید این طرح ساخته می‌شوند.
 - **`docs/GTP_Project_Report.pdf`:** گزارش ۱۱ صفحه‌ای با تم زمردی (مکمل، در ZIP تحویلی نیست).
 - **`docs/EXPLANATION.md`:** توضیح ساده و قدم‌به‌قدم پروژه و مثال متفاوت از مثال استاد.
 - **`docs/EXAMPLES.md`:** پنج بازی جایگزین (رقابت، سرایت، تلاش پیوسته، مجموع‌صفر، شاپلی).

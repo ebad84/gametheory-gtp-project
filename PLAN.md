@@ -209,6 +209,8 @@ gtp-project/
 - [x] مثال‌های پروتکل سخت‌افزاری (`code/hardware_examples.py` + `docs/HARDWARE_EXAMPLES.md`)
 - [x] `README.md` کامل با روش کار، دستور اجرا، خروجی‌ها و محدودیت‌ها
 - [x] `docs/video_script.md` (اسکریپت ویدیو، زمان‌بندی‌شده ~۲۲ دقیقه)
+- [x] `docs/PRESENTATION_FA.md` (توصیف و طرح اسلایدبه‌اسلاید پاورپوینت)
+- [ ] `docs/build_presentation.py` و `docs/GTP_Presentation.pptx` (پس از تأیید طرح)
 - [ ] ضبط `video.mp4` (توسط خودت)
 - [ ] ساخت زیپ نهایی (**فقط وقتی گفتی «زیپ کن»**)
 - [ ] push به گیت‌هاب (دستورها در README؛ توسط خودت)
