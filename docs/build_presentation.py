@@ -396,14 +396,7 @@ def slide01(slide):
     ]
     x0, gap, w = 1.10, 0.18, 2.66
     for i, (val, lab) in enumerate(meta):
-        add_kpi(slide, x0 + i * (w + gap), 4.80, w, 1.12, val, lab, dark=False, value_size=24, label_size=10.5)
-        # re-color light KPI on dark cover
-        add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x0 + i * (w + gap), 4.80, w, 1.12,
-                  fill=C800, line=C700, line_w=1.0, radius=0.08)
-        add_text(slide, x0 + i * (w + gap) + 0.08, 4.86, w - 0.16, 1.0, [
-            {"text": val, "size": 24, "bold": True, "color": C300, "align": PP_ALIGN.CENTER, "rtl": False, "space_after": 2, "line_spacing": 1.0},
-            {"text": lab, "size": 10.5, "color": C50, "align": PP_ALIGN.CENTER, "rtl": True, "space_after": 0},
-        ], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ml=0, mt=0, mr=0, mb=0)
+        add_kpi(slide, x0 + i * (w + gap), 4.80, w, 1.12, val, lab, dark=True, value_size=24, label_size=10.5)
     add_text(slide, 4.2, 6.33, 8.5, 0.36, f"{STUDENT} — {STUDENT_ID}", size=15, color=WHITE, bold=True, space_after=0)
     add_text(slide, 0.95, 6.36, 3.2, 0.32, REPO, size=9.5, color=C300, align=PP_ALIGN.LEFT, rtl=False, space_after=0)
     add_text(slide, 4.2, 6.75, 8.5, 0.30, "نظریه بازی‌ها و تحلیل گراف · نیم‌سال تحصیلی ۱۴۰۵", size=10.5, color=C300, space_after=0)
@@ -528,21 +521,25 @@ def slide05(slide):
 
 def slide06(slide):
     add_header(slide, "۰۲ · داده‌ها", "گره‌ها و گروه‌های بالینی", 6)
-    # equation boxes
-    add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, M, 1.55, 4.15, 1.25, fill=C800, radius=0.10)
-    add_text(slide, M + 0.12, 1.66, 3.91, 1.02, [
+    # equation boxes (fits cleanly inside [M, M+CW] = [0.55, 12.783])
+    bw, opw = 3.75, 0.49
+    x1 = M
+    x2 = x1 + bw + opw
+    x3 = x2 + bw + opw
+    add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x1, 1.55, bw, 1.25, fill=C800, radius=0.10)
+    add_text(slide, x1 + 0.12, 1.66, bw - 0.24, 1.02, [
         {"text": "۱۵۴ ناحیه قشری", "size": 17, "bold": True, "color": WHITE, "align": PP_ALIGN.CENTER, "space_after": 2},
         {"text": "از اطلس ریزتر a2005s", "size": 11, "color": C300, "align": PP_ALIGN.CENTER, "space_after": 0},
     ], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ml=0, mt=0, mr=0, mb=0)
-    add_text(slide, 4.74, 1.85, 0.42, 0.55, "+", size=28, color=C600, bold=True, align=PP_ALIGN.CENTER, rtl=False, space_after=0)
-    add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 5.19, 1.55, 4.15, 1.25, fill=C800, radius=0.10)
-    add_text(slide, 5.31, 1.66, 3.91, 1.02, [
+    add_text(slide, x1 + bw, 1.85, opw, 0.55, "+", size=28, color=C600, bold=True, align=PP_ALIGN.CENTER, rtl=False, space_after=0)
+    add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x2, 1.55, bw, 1.25, fill=C800, radius=0.10)
+    add_text(slide, x2 + 0.12, 1.66, bw - 0.24, 1.02, [
         {"text": "۱۴ ساختار زیرقشری", "size": 17, "bold": True, "color": WHITE, "align": PP_ALIGN.CENTER, "space_after": 2},
         {"text": "۷ جفت از aseg.stats", "size": 11, "color": C300, "align": PP_ALIGN.CENTER, "space_after": 0},
     ], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ml=0, mt=0, mr=0, mb=0)
-    add_text(slide, 9.36, 1.85, 0.42, 0.55, "=", size=28, color=C600, bold=True, align=PP_ALIGN.CENTER, rtl=False, space_after=0)
-    add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 9.82, 1.55, 4.66, 1.25, fill=GOLD, radius=0.10)
-    add_text(slide, 9.94, 1.66, 4.42, 1.02, [
+    add_text(slide, x2 + bw, 1.85, opw, 0.55, "=", size=28, color=C600, bold=True, align=PP_ALIGN.CENTER, rtl=False, space_after=0)
+    add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, x3, 1.55, bw, 1.25, fill=GOLD, radius=0.10)
+    add_text(slide, x3 + 0.12, 1.66, bw - 0.24, 1.02, [
         {"text": "۱۶۸ گره", "size": 20, "bold": True, "color": C900, "align": PP_ALIGN.CENTER, "space_after": 2},
         {"text": "شبکه نهایی فاز ۱", "size": 11, "color": C900, "align": PP_ALIGN.CENTER, "space_after": 0},
     ], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ml=0, mt=0, mr=0, mb=0)
@@ -554,7 +551,7 @@ def slide06(slide):
     add_kpi(slide, M + 2 * (w + gap), 3.10, w, 1.30, "بدون CDR · ۱۸۰ نفر", "کنار گذاشته شد", dark=False, value_size=19, label_size=11)
     add_card(slide, M, 4.80, CW, 1.75, title="ساختارهای زیرقشری (۷ جفت، هر دو نیمکره)",
              body=["Thalamus-Proper · Caudate · Putamen · Pallidum · Hippocampus · Amygdala · Accumbens-area",
-                   "داده‌های گمشده: S_subcentral_ant در ۱۵ سوژه lh و S_paracentral در ۲ سوژه rh → همبستگی جفتی با NaN",
+                   "داده‌های گمشده: S_subcentral_ant در ۱۳ سوژه پس از حذف MR2 (۱۵ خام) و S_paracentral در ۲ سوژه → همبستگی جفتی با NaN",
                    "چرا این ۱۶۸ گره؟ مقیاس بزرگ‌تر از مثال استاد + حضور هیپوکامپ و آمیگدال مرتبط با آلزایمر"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.6)
     add_notes(slide, "تعریف ۱۶۸ گره (۱۵۴ قشری + ۱۴ زیرقشری) و گروه‌بندی ۱۳۲/۹۳ بر اساس CDR.")
@@ -782,7 +779,7 @@ def slide15(slide):
     ], title="توابع مطلوبیت", size=12.2)
     cards = [
         ("w_ij · وزن یال", ["همبستگی مثبت یال از فاز ۱", "هم‌مقیاس‌شده بین دو گروه", "قدرت یال‌های منفی حذف شد"]),
-        ("g_i · یکپارچگی", ["g_i = 1 − φ · d_i⁺ / max(d⁺)", "d = اندازه اثر آتروفی", "φ = 0.5"]),
+        ("g_i · یکپارچگی", ["g_i = 1 − φ · d_i⁺ / max(d⁺)", "φ = 0.5 · یکسان برای هر دو گروه", "تا تفاوت‌ها صرفاً از توپولوژی باشد"]),
         ("h · سود امن", ["h = η × median_i Σ_j A_ij (Control)", "η = 0.4", "h شبکه ≈ 1.0238"]),
     ]
     gap = 0.20

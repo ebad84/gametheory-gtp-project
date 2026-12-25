@@ -121,16 +121,32 @@ def draw_graph(G, nodes, title, path):
     deg = dict(G.degree())
     nx.draw_networkx_nodes(G, pos, node_color=[LOBE_COLORS[lobe_of(v)] for v in nodes], nodelist=nodes,
                            node_size=[30 + 25 * deg[v] for v in nodes], edgecolors="white", linewidths=0.6, ax=ax)
-    for v in sorted(nodes, key=lambda x: -deg[x])[:14]:
-        x, y = pos[v]
-        ax.text(1.09 * x, 1.09 * y, v, fontsize=7, ha="left" if x >= 0 else "right", va="center")
+    top_lbl = sorted(nodes, key=lambda x: -deg[x])[:14]
+    for side in (-1, 1):
+        side_nodes = [v for v in top_lbl if (pos[v][0] >= 0) == (side == 1)]
+        side_nodes.sort(key=lambda v: pos[v][1])
+        ys = [1.09 * pos[v][1] for v in side_nodes]
+        min_gap = 0.085
+        for _ in range(12):
+            for k in range(1, len(ys)):
+                if ys[k] - ys[k - 1] < min_gap:
+                    mid = 0.5 * (ys[k] + ys[k - 1])
+                    ys[k - 1] = mid - 0.5 * min_gap
+                    ys[k] = mid + 0.5 * min_gap
+        for v, ly in zip(side_nodes, ys):
+            x, y = pos[v]
+            lx = 1.09 * x
+            if abs(ly - 1.09 * y) > 0.025:
+                lx = 1.13 * x + (0.03 if side == 1 else -0.03)
+                ax.plot([1.03 * x, lx * 0.98], [1.03 * y, ly], color="#7f8c8d", lw=0.6, alpha=0.7)
+            ax.text(lx, ly, v, fontsize=7.2, ha="left" if side == 1 else "right", va="center")
     handles = [Line2D([0], [0], marker="o", ls="", color=LOBE_COLORS[l], label=l) for l in LOBES]
     handles += [Line2D([0], [0], color="#2e8b57", lw=2, label="r > 0 (co-vary)"),
                 Line2D([0], [0], color="#c0392b", lw=2, label="r < 0 (trade-off)")]
     ax.legend(handles=handles, loc="lower center", ncol=5, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.04))
     ax.set_title(f"{title}\n{G.number_of_nodes()} nodes, {G.number_of_edges()} edges, "
                  f"{sum(1 for v in nodes if deg[v]==0)} isolated", fontsize=13)
-    ax.set_xlim(-1.4, 1.4); ax.set_ylim(-1.3, 1.3); ax.axis("off")
+    ax.set_xlim(-1.52, 1.52); ax.set_ylim(-1.34, 1.34); ax.axis("off")
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 

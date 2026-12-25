@@ -20,6 +20,7 @@ import argparse
 import csv
 import hashlib
 import json
+import py_compile
 import sys
 import zipfile
 from pathlib import Path
@@ -75,7 +76,11 @@ def check_project(root: Path) -> None:
         path = root / "code" / name
         if not path.is_file() or path.stat().st_size == 0:
             fail(f"missing/empty code file: code/{name}")
-        ok(f"code/{name} ({path.stat().st_size:,} bytes)")
+        try:
+            py_compile.compile(str(path), doraise=True)
+        except py_compile.PyCompileError as exc:
+            fail(f"syntax error in code/{name}: {exc}")
+        ok(f"code/{name} ({path.stat().st_size:,} bytes, syntax ok)")
 
     missing = [n for n in OUTPUT_FILES if not (root / "outputs" / n).is_file() or (root / "outputs" / n).stat().st_size == 0]
     if missing:

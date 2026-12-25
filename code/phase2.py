@@ -225,27 +225,36 @@ def main():
     ax[0].set_title("Network stag hunt: coalition size"); ax[0].legend(frameon=False); ax[0].grid(alpha=.3)
     ax[1].plot(sw.eta, sw.p_star_control, color="#2e8b57", lw=2, label="Control")
     ax[1].plot(sw.eta, sw.p_star_impaired, color="#c0392b", lw=2, label="Impaired")
-    ax[1].axhline(0.5, color="black", lw=1, ls="--"); ax[1].text(0.06, 0.52, "above: Hare-Hare risk dominant", fontsize=8)
+    ax[1].axhline(0.5, color="black", lw=1, ls="--")
+    ax[1].text(0.05, 0.54, "above p* = 0.5:\nHare-Hare risk dominant", fontsize=8, va="bottom", ha="left",
+               bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="none", alpha=0.85))
     ax[1].set_xlabel("safe payoff h (relative, eta)"); ax[1].set_ylabel("belief threshold p* for Stag")
     ax[1].set_title("Hippocampus pair: how sure must you be?"); ax[1].legend(frameon=False); ax[1].grid(alpha=.3)
     fig.savefig(out / "stag_hunt_summary.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
     # ---- 6. permutation test (are Control/Impaired differences larger than label noise?)
-    df = pd.read_csv(out / "feature_table.csv", index_col=0)
-    lab = df[df.CDR.notna()]; imp_flag = (lab.CDR >= 0.5).values
-    def stats_for(flag):
-        c_idx, i_idx = lab.index[~flag], lab.index[flag]
-        Ac, Ai, _ = pipeline(df, nodes, c_idx, i_idx, a.phi, a.density, a.fdr)
-        hh = a.eta * np.median(Ac.sum(1))
-        return (int(StagHunt(Ac, hh).greatest_ne().sum()) - int(StagHunt(Ai, hh).greatest_ne().sum()),
-                float(Ac[hl, hr] - Ai[hl, hr]))
-    obs = stats_for(imp_flag)
-    perm_stats = np.array([stats_for(rng.permutation(imp_flag)) for _ in range(a.permutations)]) if a.permutations else np.zeros((0, 2))
-    pv = lambda k: float((1 + np.sum(np.abs(perm_stats[:, k]) >= abs(obs[k]))) / (len(perm_stats) + 1)) if len(perm_stats) else None
-    perm = {"n_permutations": a.permutations, "observed_coalition_diff_control_minus_impaired": obs[0],
-            "p_two_sided_coalition": pv(0), "observed_pair_coupling_diff": round(obs[1], 4), "p_two_sided_pair_coupling": pv(1),
-            "perm_coalition_diff_mean_sd": [float(perm_stats[:, 0].mean()), float(perm_stats[:, 0].std())] if len(perm_stats) else None,
-            "check_same_as_saved_graph": bool(abs(obs[0] - (net["control"]["greatest_stag_coalition"] - net["impaired"]["greatest_stag_coalition"])) <= 2)}
+    ft_path = out / "feature_table.csv"
+    if a.permutations > 0 and ft_path.is_file():
+        df = pd.read_csv(ft_path, index_col=0)
+        lab = df[df.CDR.notna()]; imp_flag = (lab.CDR >= 0.5).values
+        def stats_for(flag):
+            c_idx, i_idx = lab.index[~flag], lab.index[flag]
+            Ac, Ai, _ = pipeline(df, nodes, c_idx, i_idx, a.phi, a.density, a.fdr)
+            hh = a.eta * np.median(Ac.sum(1))
+            return (int(StagHunt(Ac, hh).greatest_ne().sum()) - int(StagHunt(Ai, hh).greatest_ne().sum()),
+                    float(Ac[hl, hr] - Ai[hl, hr]))
+        obs = stats_for(imp_flag)
+        perm_stats = np.array([stats_for(rng.permutation(imp_flag)) for _ in range(a.permutations)])
+        pv = lambda k: float((1 + np.sum(np.abs(perm_stats[:, k]) >= abs(obs[k]))) / (len(perm_stats) + 1))
+        perm = {"n_permutations": a.permutations, "observed_coalition_diff_control_minus_impaired": obs[0],
+                "p_two_sided_coalition": pv(0), "observed_pair_coupling_diff": round(obs[1], 4), "p_two_sided_pair_coupling": pv(1),
+                "perm_coalition_diff_mean_sd": [float(perm_stats[:, 0].mean()), float(perm_stats[:, 0].std())],
+                "check_same_as_saved_graph": bool(abs(obs[0] - (net["control"]["greatest_stag_coalition"] - net["impaired"]["greatest_stag_coalition"])) <= 2)}
+    else:
+        reason = "permutations=0" if a.permutations <= 0 else "feature_table.csv not present (run phase1.py first to re-run permutation test)"
+        perm = {"n_permutations": 0, "skipped": True, "reason": reason,
+                "observed_coalition_diff_control_minus_impaired": net["control"]["greatest_stag_coalition"] - net["impaired"]["greatest_stag_coalition"],
+                "observed_pair_coupling_diff": round(float(A_c[hl, hr] - A_i[hl, hr]), 4)}
 
     out_json = {
         "game_definition": {

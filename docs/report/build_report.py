@@ -1,27 +1,28 @@
-from playwright.sync_api import sync_playwright
 CSS = """
 @page { size: A4; margin: 0 }
 :root{--e900:#022c22;--e800:#064e3b;--e700:#047857;--e600:#059669;--e500:#10b981;--e300:#6ee7b7;--e100:#d1fae5;--e50:#ecfdf5;--ink:#0f2f26;--gold:#d4a72c}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:'DejaVu Sans',sans-serif;direction:rtl;color:var(--ink);font-size:11.2pt;line-height:1.95}
+body{font-family:'Noto Sans Arabic','DejaVu Sans',sans-serif;direction:rtl;color:var(--ink);font-size:11.2pt;line-height:1.95}
 .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff;padding:20mm 18mm 18mm}
 .page:last-child{page-break-after:auto}
-.hdr{position:absolute;top:0;right:0;left:0;height:12mm;background:linear-gradient(90deg,var(--e800),var(--e600));color:#d1fae5;font-size:8.5pt;display:flex;justify-content:space-between;align-items:center;padding:0 18mm}
+.hdr{position:absolute;top:0;left:0;width:210mm;height:12mm;background:linear-gradient(90deg,var(--e800),var(--e600));color:#d1fae5;font-size:8.5pt;display:table;table-layout:fixed}
+.hdr span{display:table-cell;vertical-align:middle}.hdr span:first-child{text-align:right;padding-right:18mm}.hdr span:last-child{text-align:left;padding-left:18mm}
 .tight{font-size:10pt;line-height:1.72}.tight h1{margin:2mm 0 2mm}.tight h2{margin:3mm 0 1.5mm}.tight .f{margin:2mm 0;padding:2mm}.tight .card,.tight .note,.tight .ok{font-size:9.6pt}
-.ftr{position:absolute;bottom:7mm;right:18mm;left:18mm;display:flex;justify-content:space-between;color:var(--e700);font-size:8.5pt;border-top:1.2px solid var(--e100);padding-top:2mm}
+.ftr{position:absolute;bottom:7mm;left:18mm;width:174mm;display:table;color:var(--e700);font-size:8.5pt;border-top:1.2px solid var(--e100);padding-top:2mm}
+.ftr span{display:table-cell}.ftr span:last-child{text-align:left}
 h1{font-size:21pt;color:var(--e800);margin:4mm 0 3mm;line-height:1.5;border-right:5px solid var(--e500);padding-right:4mm}
 h2{font-size:14pt;color:var(--e700);margin:5mm 0 2mm}
 p{margin:1.5mm 0 2.5mm;text-align:justify}
 .cover{padding:0;background:radial-gradient(circle at 80% 15%,#10b98155 0,transparent 45%),radial-gradient(circle at 10% 90%,#6ee7b744 0,transparent 40%),linear-gradient(160deg,var(--e900) 0%,var(--e800) 55%,#047857 100%);color:#ecfdf5}
 .cover .ring{position:absolute;border:2px solid #6ee7b744;border-radius:50%}
 .cover .tag{position:absolute;top:30mm;right:22mm;background:#10b98133;border:1px solid #6ee7b788;color:#a7f3d0;padding:2mm 6mm;border-radius:20px;font-size:10pt}
-.cover .t{position:absolute;top:80mm;right:22mm;left:22mm}
+.cover .t{position:absolute;top:80mm;left:22mm;width:166mm}
 .cover .t h1{color:#fff;border:none;padding:0;font-size:33pt;line-height:1.55;margin:0 0 6mm}
 .cover .t .sub{font-size:14pt;color:#a7f3d0;line-height:1.9}
 .cover .bar{width:42mm;height:4px;background:var(--gold);margin:7mm 0;border-radius:3px}
-.cover .meta{position:absolute;bottom:22mm;right:22mm;left:22mm;display:flex;gap:6mm}
-.cover .meta div{flex:1;background:#ffffff14;border:1px solid #6ee7b755;border-radius:10px;padding:4mm;text-align:center;font-size:10pt;color:#d1fae5}
+.cover .meta{position:absolute;bottom:22mm;left:22mm;width:166mm;display:table;table-layout:fixed;border-spacing:4mm 0;border-collapse:separate}
+.cover .meta div{display:table-cell;vertical-align:middle;background:#ffffff14;border:1px solid #6ee7b755;border-radius:10px;padding:4mm;text-align:center;font-size:10pt;color:#d1fae5}
 .cover .meta b{display:block;font-size:19pt;color:#fff}
 .cards{display:flex;gap:4mm;margin:3mm 0}
 .card{flex:1;background:var(--e50);border:1px solid var(--e100);border-top:4px solid var(--e500);border-radius:8px;padding:3.5mm 4mm;font-size:10.3pt;line-height:1.85}
@@ -86,7 +87,7 @@ p3 = page(3,"","""
 <li>هر سوژه: <span class="l">aseg.stats</span> (۴۸ ساختار زیرقشری و عمومی) و <span class="l">aparc.stats</span> (اطلس ۳۴ ناحیه) و <span class="l">aparc.a2005s.stats</span> (اطلس ریزتر با ۷۷ ناحیه در هر نیمکره).</li>
 <li>برچسب بیماری: ستون <span class="l">CDR</span> فایل <span class="l">oasis_cross-sectional.csv</span>؛ ۲۰۱ سوژه (عمدتاً جوان) CDR ندارند و فقط در بررسی‌های عمومی کاربرد دارند.</li>
 <li>فایل xlsx در واقع جدول <b>reliability</b> (۲۰ اسکن تکراری) بود، نه برچسب بیماری؛ این را در ویدیو باید مستند کنیم.</li>
-<li>در اطلس ریزتر دو ناحیه برای چند سوژه موجود نبود (<span class="l">S_subcentral_ant</span> برای ۱۵ نفر و <span class="l">S_paracentral</span> برای ۲ نفر)؛ با همبستگی «جفت‌کامل» مدیریت شد.</li></ul>
+<li>در اطلس ریزتر دو ناحیه برای چند سوژه موجود نبود (<span class="l">S_subcentral_ant</span> برای ۱۵ نفر خام / ۱۳ نفر پس از حذف MR2 و <span class="l">S_paracentral</span> برای ۲ نفر)؛ با همبستگی «جفت‌کامل» مدیریت شد.</li></ul>
 <h2>گروه‌بندی بالینی</h2>
 <table><tr><th>گروه</th><th>معیار</th><th>تعداد (پس از حذف MR2)</th></tr>
 <tr><td>Control</td><td><span class="l">CDR = 0</span></td><td>۱۳۲</td></tr>
@@ -125,7 +126,7 @@ p4 = page(4,"","""
 
 p5 = page(5,"","""
 <h1>گراف نهایی و فایل همسایگی</h1>
-<img class="fig" src="graph.png" style="width:122mm">
+<img class="fig" src="../../outputs/graph.png" style="width:122mm">
 <p style="font-size:9.8pt;text-align:center">گراف گروه Control؛ گره‌ها روی حلقه بر اساس لوب/ساختار رنگ شده‌اند، اندازه گره متناسب با درجه است. یال سبز یعنی همبستگی مثبت.</p>
 <h2>نمونه فایل همسایگی (<span class="l">graph_neighbors.txt</span>)</h2>
 <div class="f" style="font-size:9pt;text-align:left">lh_G_cingulate-Isthmus: lh_S_calcarine, rh_G_cingulate-Isthmus, rh_S_parieto_occipital<br>lh_G_subcallosal: no neighbor<br>Left-Hippocampus: ... ( ۱۶۸ خط، هر گره یک خط )</div>
@@ -180,7 +181,7 @@ p8 = page(8,"","""
 <tr><td>تعداد تعادل‌های متمایز (۳۰۰ شروع تصادفی)</td><td>۸</td><td>۱۵</td></tr>
 <tr><td>میانگین اندازه ائتلاف در تعادل‌ها</td><td>۱۲۴</td><td>۱۳۲</td></tr>
 <tr><td>همه‌Hare تعادل است؟ / همه‌Stag؟</td><td colspan="2">بله / خیر</td></tr></table>
-<img class="fig" src="stag_hunt_summary.png" style="width:150mm">
+<img class="fig" src="../../outputs/stag_hunt_summary.png" style="width:150mm">
 <p style="font-size:9.6pt;text-align:center">چپ: اندازه ائتلاف با بزرگ‌شدن سود امن. راست: آستانه باور p* برای زوج هیپوکامپ.</p>
 <div class="cards"><div class="card"><h3>چه نواحی بیرون می‌مانند؟</h3>نواحی <b>کم‌ارتباط</b>، نه الزاماً آتروفی‌دار: میانگین d بیرون‌مانده‌ها ۰٫۱۹۵ در برابر ۰٫۳۱۲ درون ائتلاف. هر دو هیپوکامپ در ائتلاف می‌مانند؛ هاب‌ها از آسیب‌پذیری محافظت می‌کنند.</div>
 <div class="card"><h3>فروپاشی ناگهانی</h3>در گروه Impaired، برای <span class="l">η ≥ 0.85</span> ائتلاف یکباره به صفر می‌رسد؛ در Control تا ۶۶ ناحیه باقی می‌ماند.</div></div>
@@ -249,24 +250,41 @@ p11 = page(11,"","""
 <h2>اجرای پروژه</h2>
 <div class="f" style="text-align:left;font-size:10pt">pip install -r requirements.txt<br>python code/phase1.py &amp;&amp; python code/phase2.py<br>python code/baseline_levels.py &amp;&amp; python code/toy_example.py</div>
 <h2>انتشار روی گیت‌هاب</h2>
-<div class="f" style="text-align:left;font-size:10pt">git remote set-url origin https://github.com/ebad84/&lt;repo&gt;.git<br>git push -u origin main</div>
+<div class="f" style="text-align:left;font-size:10pt">git remote set-url origin https://github.com/ebad84/gametheory-gtp-project.git<br>git push -u origin main</div>
 <h2>چک‌لیست تحویل</h2>
 <table><tr><th>مورد</th><th>وضعیت</th></tr>
 <tr><td>فاز ۱: کد، گراف، فایل همسایگی</td><td>✓ انجام شد</td></tr>
 <tr><td>فاز ۲: بازی، ماتریس پرداخت، تعادل نش، JSON/CSV</td><td>✓ انجام شد</td></tr>
 <tr><td>مثال متفاوت با داده واقعی</td><td>✓ انجام شد</td></tr>
-<tr><td>اسکریپت ویدیو (زمان‌بندی‌شده)</td><td>در انتظار</td></tr>
+<tr><td>اسکریپت ویدیو (زمان‌بندی‌شده) و ارائه پاورپوینت</td><td>✓ انجام شد</td></tr>
 <tr><td>ضبط <span class="l">video.mp4</span></td><td>توسط خودت</td></tr>
-<tr><td>ساخت <span class="l">GTP_Lastname_StudentNumber.zip</span></td><td>نیازمند نام و شماره دانشجویی</td></tr>
-<tr><td>push به گیت‌هاب</td><td>توسط خودت (دسترسی شبکه ندارم)</td></tr></table>
+<tr><td>ساخت <span class="l">GTP_Ebadollah_40323115132.zip</span></td><td>آماده با <span class="l">build_submission.py</span></td></tr>
+<tr><td>push به گیت‌هاب</td><td>با دستور <span class="l">git push -u origin main</span></td></tr></table>
 <div class="note"><b>نکته امنیتی:</b> توکن دسترسی گیت‌هاب (PAT) را در چت یا فایل‌ها قرار نده؛ فقط روی کامپیوتر خودت برای push استفاده کن.</div>
 ""","جمع‌بندی","tight")
 
 html = f'<html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{cover}{p2}{p3}{p4}{p5}{p6}{p7}{p8}{p9}{p10}{p11}</body></html>'
-open('report.html','w').write(html)
-with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(); pg.goto('file:///home/claude/pdf/report.html'); pg.wait_for_timeout(500)
-    over = pg.evaluate("[...document.querySelectorAll('.page')].map((e,i)=>[i+1, e.scrollHeight>e.clientHeight+1, e.scrollHeight-e.clientHeight])")
-    print(over)
-    pg.pdf(path='GTP_Project_Report.pdf', format='A4', print_background=True, prefer_css_page_size=True)
-    b.close()
+
+if __name__ == "__main__":
+    from pathlib import Path
+    here = Path(__file__).resolve().parent
+    out_pdf = here.parent / "GTP_Project_Report.pdf"
+    html_path = here / "report.html"
+    html_path.write_text(html, encoding="utf-8")
+    try:
+        import weasyprint
+        weasyprint.HTML(filename=str(html_path), base_url=str(here)).write_pdf(str(out_pdf))
+        print(f"Saved via WeasyPrint: {out_pdf}")
+    except ImportError:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page()
+            pg.goto(html_path.as_uri())
+            pg.wait_for_timeout(500)
+            pg.pdf(path=str(out_pdf), format="A4", print_background=True, prefer_css_page_size=True)
+            b.close()
+        print(f"Saved via Playwright: {out_pdf}")
+    finally:
+        if html_path.exists():
+            html_path.unlink()
