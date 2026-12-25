@@ -210,7 +210,7 @@ gtp-project/
 - [x] `README.md` کامل با روش کار، دستور اجرا، خروجی‌ها و محدودیت‌ها
 - [x] `docs/video_script.md` (اسکریپت ویدیو، زمان‌بندی‌شده ~۲۲ دقیقه)
 - [x] `docs/PRESENTATION_FA.md` (توصیف و طرح اسلایدبه‌اسلاید پاورپوینت)
-- [ ] `docs/build_presentation.py` و `docs/GTP_Presentation.pptx` (پس از تأیید طرح)
+- [x] `docs/build_presentation.py` و `docs/GTP_Presentation.pptx` (۲۶ اسلاید ساخته و اجرا شد)
 - [ ] ضبط `video.mp4` (توسط خودت)
 - [ ] ساخت زیپ نهایی (**فقط وقتی گفتی «زیپ کن»**)
 - [ ] push به گیت‌هاب (دستورها در README؛ توسط خودت)
