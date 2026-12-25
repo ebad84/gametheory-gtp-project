@@ -405,7 +405,7 @@ def slide01(slide):
 
 
 def slide02(slide):
-    add_header(slide, "فهرست مطالب", "نقشه راه ارائه", 2)
+    add_header(slide, "فهرست مطالب", "بخش‌های ارائه و زمان‌بندی", 2)
     items = [
         ("۰۱", "مقدمه و صورت پروژه", "بارم‌بندی، مثال پایه استاد و هدف ما", "۳ دقیقه"),
         ("۰۲", "داده‌ها و پاک‌سازی", "OASIS، CDR، حذف MR2 و ۱۶۸ گره", "۳ دقیقه"),
@@ -425,7 +425,7 @@ def slide02(slide):
         add_text(slide, x + 0.20, 5.25, w - 0.40, 0.30, tm, size=10.5, color=WHITE, bold=True, align=PP_ALIGN.CENTER, space_after=0)
     add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, M, 6.12, CW, 0.60, fill=C800, radius=0.12)
     add_text(slide, M + 0.2, 6.22, CW - 0.4, 0.40,
-             "هدف: نمایش منطق کار و کد، نه فقط خروجی  ·  سقف ویدیو ۳۰ دقیقه  ·  زمان هدف این ارائه ≈ ۲۲ دقیقه",
+             "تمرکز ارائه: توضیح منطق انتخاب‌ها، فرمول‌ها و کدها  ·  سقف مجاز ویدیو: ۳۰ دقیقه  ·  مدت این ارائه: حدود ۲۲ دقیقه",
              size=11.5, color=WHITE, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
     add_notes(slide, "بخش‌های ارائه و بودجه زمانی هر بخش را معرفی کن.")
 
@@ -447,22 +447,22 @@ def slide03(slide):
              body=["• ۴ ناحیه، ۲ بازیکن، r = 0.99 ساختگی",
                    "• مطلوبیت: U = r · I(s1 = s2)",
                    "• تعادل‌های H,H و L,L",
-                   "• تحویل عین آن ⇒ نمره خلاقیت صفر"],
+                   "• تحویل عین آن نمره بخش خلاقیت را صفر می‌کند"],
              fill=GOLD_BG, border=GOLD_LINE, accent=GOLD, title_color=C700, body_size=10.8, title_size=14.5)
     add_card(slide, 8.08, 3.95, 4.70, 1.80, title="نقشه ما برای فراتر رفتن",
              body=["• ۱۶۸ گره واقعی و دو گراف بالینی",
                    "• بازی چندنفره، پتانسیل و غیرخطی",
-                   "• توجیه بالینی + آزمون جایگشت و صداقت آماری"],
+                   "• تحلیل بالینی همراه با آزمون جایگشت ۱۵۰ باره"],
              fill=C50, border=C100, accent=C500, title_color=C700, body_size=10.6, title_size=14.5)
     add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, M, 6.18, CW, 0.50, fill=C800, radius=0.12)
     add_text(slide, M + 0.2, 6.26, CW - 0.4, 0.34,
-             "استفاده از هوش مصنوعی طبق صورت پروژه مجاز است؛ اما کد، تحلیل و پاسخ باید قابل دفاع باشد.",
+             "طبق دستورالعمل پروژه، استفاده از ابزارهای هوش مصنوعی مجاز است و همه کدها و نتایج راستی‌آزمایی شده‌اند.",
              size=11.0, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
     add_notes(slide, "بارم‌بندی و هشدار استاد درباره مثال ۴ گرهی؛ توضیح اینکه مدل ما چه تفاوتی دارد.")
 
 
 def slide04(slide):
-    add_header(slide, "ایده کلی", "پروژه در یک نگاه", 4)
+    add_header(slide, "معرفی کلی", "مسیر اجرای پروژه", 4)
     cards = [
         ("۱ · داده MRI", ["۴۲۴ سوژه OASIS", "CDR، Age، Sex، eTIV", "نتیجه: ۲۲۵ نمونه تحلیلی"]),
         ("۲ · گراف مغزی", ["۱۶۸ گره، ۱۱۲۲ یال", "وزن‌دار و علامت‌دار", "دو گراف: Control / Impaired"]),
@@ -475,9 +475,9 @@ def slide04(slide):
         add_card(slide, M + i * (w + gap), 1.55, w, 2.10, title=title, body=body,
                  fill=C50, border=C100, accent=C500, title_color=C700, title_size=14.5, body_size=10.8)
     ideas = [
-        ("خلاقیت ۱ · residualسازی", "حذف اثر Age، Age²، Sex و eTIV قبل از همبستگی تا همبستگی کاذب حذف شود."),
-        ("خلاقیت ۲ · آستانه آماری", "FDR با q < 0.05 و ۸٪ برتر |r| به‌جای آستانه ثابت ۰.۹۰ مثال استاد."),
-        ("خلاقیت ۳ · مدل‌سازی", "یکپارچگی g_i وابسته به آتروفی + آزمون جایگشت برای مستندسازی تفاوت‌ها."),
+        ("تصمیم ۱ · حذف مخدوش‌کننده‌ها", "اثر Age، Age²، Sex و eTIV پیش از محاسبه همبستگی با رگرسیون خطی حذف می‌شود."),
+        ("تصمیم ۲ · آستانه آماری", "استفاده از تصحیح FDR (q < 0.05) و ۸٪ برتر |r| به جای آستانه ثابت ۰.۹۰ در مثال پیوست."),
+        ("تصمیم ۳ · مدل بازی و آزمون", "تعریف یکپارچگی g_i بر پایه آتروفی و بررسی تفاوت دو گروه با آزمون جایگشت."),
     ]
     w3 = (CW - 2 * gap) / 3
     for i, (title, body) in enumerate(ideas):
@@ -514,7 +514,7 @@ def slide05(slide):
     add_kpi(slide, 9.92, 4.30, 2.86, 1.15, "۹۳", "Impaired · CDR ≥ 0.5", dark=False, value_size=24, label_size=10.5)
     add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, M, 6.15, CW, 0.58, fill=C50, line=C100, line_w=1.0, radius=0.12)
     add_text(slide, M + 0.2, 6.22, CW - 0.4, 0.42,
-             "چرا MR2 حذف شد؟ MR2 اسکن دوباره همان فرد است؛ نگه داشتنش استقلال نمونه‌ها را خراب می‌کند و همبستگی‌ها را الکی بالا می‌برد.",
+             "اسکن‌های MR2 تکرار تصویربرداری همان افراد هستند و حذف شدند تا استقلال نمونه‌ها حفظ شود.",
              size=10.8, color=INK, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
     add_notes(slide, "معرفی فایل‌های OASIS، حذف اسکن تکراری، برچسب CDR و گروه‌بندی بالینی.")
 
@@ -551,7 +551,7 @@ def slide06(slide):
     add_kpi(slide, M + 2 * (w + gap), 3.10, w, 1.30, "بدون CDR · ۱۸۰ نفر", "کنار گذاشته شد", dark=False, value_size=19, label_size=11)
     add_card(slide, M, 4.80, CW, 1.75, title="ساختارهای زیرقشری (۷ جفت، هر دو نیمکره)",
              body=["Thalamus-Proper · Caudate · Putamen · Pallidum · Hippocampus · Amygdala · Accumbens-area",
-                   "داده‌های گمشده: S_subcentral_ant در ۱۳ سوژه پس از حذف MR2 (۱۵ خام) و S_paracentral در ۲ سوژه → همبستگی جفتی با NaN",
+                   "داده‌های ناموجود: S_subcentral_ant در ۱۳ سوژه پس از حذف MR2 (۱۵ خام) و S_paracentral در ۲ سوژه (مدیریت با NaN در همبستگی جفتی)",
                    "چرا این ۱۶۸ گره؟ مقیاس بزرگ‌تر از مثال استاد + حضور هیپوکامپ و آمیگدال مرتبط با آلزایمر"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.6)
     add_notes(slide, "تعریف ۱۶۸ گره (۱۵۴ قشری + ۱۴ زیرقشری) و گروه‌بندی ۱۳۲/۹۳ بر اساس CDR.")
@@ -594,9 +594,9 @@ def slide08(slide):
     for i, (title, body) in enumerate(steps):
         add_card(slide, M + i * (w + gap), 1.50, w, 1.55, title=title, body=body,
                  fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.0)
-    add_card(slide, M, 3.35, 6.00, 1.70, title="شرط یال (به‌جای |r| ≥ 0.90)",
+    add_card(slide, M, 3.35, 6.00, 1.70, title="شرط یال (تفاوت با |r| ≥ 0.90)",
              body=["q_FDR < 0.05   و   |r| در ۸٪ برتر",
-                   "چگالی هدف: ۸٪ ⇒ ۱۱۲۲ یال از ۱۴۰۲۸ جفت",
+                   "چگالی هدف ۸٪ معادل ۱۱۲۲ یال از ۱۴۰۲۸ جفت",
                    "آستانه معادل: Control 0.267 · Impaired 0.327"],
              fill=C50, border=C100, accent=GOLD, title_color=C700, title_size=14.0, body_size=10.8)
     add_card(slide, 6.78, 3.35, 6.00, 1.70, title="چرا دو گراف جدا؟",
@@ -642,16 +642,16 @@ def slide09(slide):
     add_table(slide, M, 2.82, 7.35, 3.72, data, col_widths=[3.0, 2.15, 2.15], font_size=10.4, header_size=10.8,
               align_cols=[PP_ALIGN.RIGHT, PP_ALIGN.CENTER, PP_ALIGN.CENTER], rtl_cols=[True, False, False])
     notes = [
-        ("یال‌های معنادار FDR", "Control: 1695 · Impaired: 2207 → از میان آن‌ها ۸٪ برتر |r| در گراف ماند."),
-        ("صداقت داده", "فقط ۲ یال منفی از ۱۱۲۲ یال؛ جنبه رقابت در داده واقعی بسیار کم‌رنگ است."),
-        ("آستانه Impaired بالاتر", "نمونه کوچک‌تر (۹۳ نفر) ⇒ همبستگی نویزی‌تر و قدرمطلق بزرگ‌تر؛ پس آستانه بالاتر شد."),
+        ("یال‌های معنادار FDR", "تعداد جفت‌های معنادار: Control برابر ۱۶۹۵ و Impaired برابر ۲۲۰۷؛ از میان آن‌ها ۸٪ برتر نگه داشته شد."),
+        ("تعداد یال‌های منفی", "در هر گراف فقط ۲ یال از ۱۱۲۲ یال منفی است؛ بنابراین بخش رقابت در داده وزن کمی دارد."),
+        ("علت آستانه بالاتر Impaired", "نمونه ۹۳ نفره نویز همبستگی بیشتری دارد و قدرمطلق همبستگی‌ها بزرگ‌تر می‌شود."),
     ]
     for i, (title, body) in enumerate(notes):
         add_card(slide, 8.10, 2.82 + i * 1.27, 4.68, 1.17, title=title, body=body,
                  fill=C50, border=C100, accent=C500 if i != 1 else GOLD,
                  title_color=C700, title_size=12.5, body_size=10.0)
     add_text(slide, M, 6.62, CW, 0.30,
-             "همبستگی ساختاری بین افراد است، نه اتصال عملکردی مستقیم مغز.",
+             "این شبکه هم‌تغییری ساختاری بین افراد را نشان می‌دهد و معادل اتصال عملکردی مستقیم نیست.",
              size=10.2, color=MUTED, align=PP_ALIGN.CENTER, space_after=0)
     add_notes(slide, "آمار گراف‌ها، تفاوت آستانه دو گروه و محدودیت ۲ یال منفی.")
 
@@ -681,7 +681,7 @@ def slide10(slide):
 
 
 def slide11(slide):
-    add_header(slide, "۰۳ · فاز اول", "آتروفی: الگوی بالینی آشنا با آلزایمر", 11)
+    add_header(slide, "۰۳ · فاز اول", "تحلیل آتروفی نواحی مغزی", 11)
     add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, M, 1.50, 6.50, 4.55, fill=WHITE, line=C100, line_w=1.0, radius=0.05)
     buf = make_atrophy_chart()
     slide.shapes.add_picture(buf, Inches(0.72), Inches(1.70), width=Inches(6.16))
@@ -696,7 +696,7 @@ def slide11(slide):
              body=["روش محاسبه: d از residualهای تعدیل‌شده بین دو گروه"],
              fill=C50, border=C100, accent=GOLD, body_size=10.2)
     add_card(slide, 6.73, 6.26, 6.05, 0.68, title=None,
-             body=["هشدار: همبستگی ساختاری ≠ اتصال عملکردی · فقط ۲ یال منفی"],
+             body=["یادآوری: همبستگی بین‌فردی معادل اتصال عملکردی نیست · تعداد یال‌های منفی در هر گروه ۲ است"],
              fill=GOLD_BG, border=GOLD_LINE, accent=GOLD, body_size=10.2)
     add_notes(slide, "نمودار آتروفی هشت ناحیه برتر و پیوند آن با آلزایمر؛ تأکید بر هشدارها.")
 
@@ -756,8 +756,8 @@ def slide14(slide):
     add_header(slide, "۰۴ · فاز دوم", "فاز دوم: چهار مؤلفه بازی", 14)
     cards = [
         ("۱ · بازیکنان (Players)", ["هر ۱۶۸ ناحیه مغزی؛ همان گره‌های فاز ۱", "جدول پرداخت کانونی: زوج هیپوکامپ چپ و راست", "زیربازی ۴ نفره لیمبیک: هیپوکامپ‌ها + آمیگدال‌ها"]),
-        ("۲ · استراتژی‌ها (Strategies)", ["Stag: تکیه بر شبکه و همسایگان", "Hare: مستقل و امن", "هر بازیکن دو انتخاب دارد ⇒ ۲^۱۶۸ پروفایل"]),
-        ("۳ · پیامدها (Outcomes)", ["هر پروفایل s → بردار پرداخت (u₁ تا u₁₆₈)", "ائتلاف گوزن: {i : s_i = Stag}", "پتانسیل Φ برای تحلیل و محاسبه"]),
+        ("۲ · استراتژی‌ها (Strategies)", ["Stag: تکیه بر شبکه و همسایگان", "Hare: مستقل و امن", "هر بازیکن دو انتخاب دارد (مجموعاً ۲^۱۶۸ پروفایل)"]),
+        ("۳ · پیامدها (Outcomes)", ["هر پروفایل s بردار پرداخت (u₁ تا u₁₆₈) را مشخص می‌کند", "ائتلاف گوزن: {i : s_i = Stag}", "پتانسیل Φ برای تحلیل و محاسبه"]),
         ("۴ · مطلوبیت (Utility)", ["u_i(Hare) = h", "u_i(Stag) = Σ_j A_ij s_j", "A_ij = w_ij · g_i · g_j"]),
     ]
     w = (CW - 0.18) / 2
@@ -790,7 +790,7 @@ def slide15(slide):
     add_panel(slide, M, 4.75, CW, 1.95, [
         {"text": "بازی پتانسیل دقیق", "size": 15, "bold": True, "color": C300, "align": PP_ALIGN.RIGHT, "rtl": True, "space_after": 4},
         {"text": "Φ(s) = ½ sᵀ A s − h Σ s", "size": 14, "bold": True, "color": WHITE, "align": PP_ALIGN.LEFT, "rtl": False, "font": MONO, "space_after": 3},
-        {"text": "بازی پتانسیل دقیق ⇒ تعادل نش خالص وجود دارد و best-response همگرا می‌شود.", "size": 11.8, "color": C50, "align": PP_ALIGN.RIGHT, "rtl": True, "space_after": 3},
+        {"text": "چون بازی پتانسیل دقیق دارد، تعادل نش خالص وجود دارد و پویایی بهترین پاسخ همگرا می‌شود.", "size": 11.8, "color": C50, "align": PP_ALIGN.RIGHT, "rtl": True, "space_after": 3},
         {"text": "تست عددی اتحاد پتانسیل:  max |Δu_i − ΔΦ| = 3.04e-14", "size": 11.2, "color": C300, "align": PP_ALIGN.RIGHT, "rtl": True},
     ], fill=C800, border=C700, accent=GOLD)
     add_notes(slide, "توضیح A_ij، یکپارچگی وابسته به آتروفی، h و اثبات بازی پتانسیل دقیق.")
@@ -837,10 +837,10 @@ def slide16(slide):
 def slide17(slide):
     add_header(slide, "۰۴ · فاز دوم", "انتخاب تعادل: پرداخت‌غالب در برابر ریسک‌غالب", 17)
     add_card(slide, M, 1.50, 6.05, 1.65, title="پرداخت‌غالب (Payoff Dominant)",
-             body=["تعادلی که برای همه بازیکنان بهتر از گزینه دیگر است", "Stag-Stag: 1 در برابر 0.4 ⇒ در هر دو گروه پرداخت‌غالب"],
+             body=["تعادلی که برای همه بازیکنان بهتر از گزینه دیگر است", "Stag-Stag (پرداخت 1 در برابر 0.4) در هر دو گروه پرداخت‌غالب است"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=14.0, body_size=10.8)
     add_card(slide, M, 3.33, 6.05, 1.65, title="ریسک‌غالب (Risk Dominant)",
-             body=["تعادلی که انحراف یک‌جانبه از آن پرهزینه‌تر است", "Control: افت 0.6 > 0.4 · Impaired: 0.4794 > 0.4 ⇒ Stag-Stag در هر دو گروه"],
+             body=["تعادلی که انحراف یک‌جانبه از آن پرهزینه‌تر است", "افت انحراف در Control برابر 0.6 و در Impaired برابر 0.4794 (هر دو بیشتر از 0.4)، پس Stag-Stag ریسک‌غالب است"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=14.0, body_size=10.8)
     add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 6.82, 1.50, 5.96, 3.48, fill=C50, line=C100, line_w=1.0, radius=0.07)
     add_shape(slide, MSO_SHAPE.RECTANGLE, 12.695, 1.62, 0.06, 3.24, fill=C500)
@@ -916,7 +916,7 @@ def slide19(slide):
     add_table(slide, M, 2.82, 7.20, 2.85, data, col_widths=[3.2, 2.0, 2.0], font_size=10.3, header_size=10.7,
               align_cols=[PP_ALIGN.RIGHT, PP_ALIGN.CENTER, PP_ALIGN.CENTER], rtl_cols=[True, True, True])
     add_card(slide, 7.95, 2.82, 4.83, 1.35, title="چه کسی بیرون می‌ماند؟",
-             body=["نواحی کم‌ارتباط، نه لزوماً پرآتروفی", "میانگین d بیرون ۰.۱۹۵ در برابر داخل ۰.۳۱۲", "هر دو هیپوکامپ در ائتلاف می‌مانند"],
+             body=["عامل اصلی خروج، کم‌ارتباطی در گراف است", "میانگین d بیرون ۰.۱۹۵ در برابر داخل ۰.۳۱۲", "هر دو هیپوکامپ در ائتلاف می‌مانند"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=12.5, body_size=9.8)
     add_card(slide, 7.95, 4.32, 4.83, 1.35, title="بزرگ‌ترین تعادل در برابر بیشینه پتانسیل",
              body=["بزرگ‌ترین از تکرار یکنوا از حالت همه Stag", "هیچ‌کدام از ۳۰۰ شروع به آن نرسیدند", "پس اندازه و پتانسیل دو مفهوم جدا هستند"],
@@ -936,7 +936,7 @@ def slide20(slide):
              size=9.3, color=MUTED, align=PP_ALIGN.CENTER, space_after=0)
     add_card(slide, 8.80, 1.45, 3.98, 3.95, title="خواندن نمودار",
              body=["• نمودار چپ: اندازه بزرگ‌ترین ائتلاف Stag با افزایش η کوچک‌تر می‌شود",
-                   "• نمودار راست: آستانه باور p*؛ بالای ۰.۵ ⇒ Hare-Hare ریسک‌غالب",
+                   "• نمودار راست: آستانه باور p*؛ در مقادیر بالای ۰.۵، تعادل Hare-Hare ریسک‌غالب می‌شود",
                    "• η = 0.4 انتخاب مدل است؛ جاروب کامل در coalition_sweep.csv"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.4)
     notes = [
@@ -966,21 +966,21 @@ def slide21(slide):
              body=["در هر جایگشت، برچسب‌های Control و Impaired تصادفی بُر می‌خورند و کل پایپ‌لاین فاز ۱ و فاز ۲ دوباره اجرا می‌شود؛ سپس آماره مشاهده‌شده با توزیع جایگشتی مقایسه می‌شود."],
              fill=C50, border=C100, accent=C500, body_size=10.8)
     add_panel(slide, M, 4.12, CW, 1.05, [
-        {"text": "نتیجه: هیچ‌کدام معنادار نیست (p > 0.05) ⇒ ادعای بالینی نمی‌کنیم؛ این مدل یک ابزار تحلیل است.", "size": 14.5, "bold": True, "color": WHITE, "align": PP_ALIGN.CENTER, "space_after": 3},
+        {"text": "نتیجه: تفاوت دو گروه از نظر آماری معنادار نیست (p > 0.05)؛ این مدل یک چارچوب تحلیلی است.", "size": 14.5, "bold": True, "color": WHITE, "align": PP_ALIGN.CENTER, "space_after": 3},
         {"text": "میانگین تفاوت جایگشتی: −3.92 با انحراف معیار 10.05", "size": 10.5, "color": C300, "align": PP_ALIGN.CENTER, "space_after": 0},
     ], fill=C800, border=C700, accent=GOLD, pl=0.22, pr=0.22)
     warns = [
-        ("نمونه کوچک Impaired", "۹۳ نفر ⇒ همبستگی نویزی‌تر و |r| بزرگ‌تر"),
-        ("فقط ۲ یال منفی", "از ۱۱۲۲ یال ⇒ رقابت در داده کم‌اثر"),
-        ("ساختاری ≠ عملکردی", "همبستگی بین افراد، نه اتصال مستقیم مغز"),
-        ("صداقت علمی", "گزارش نتیجه غیرمعنادار بخشی از کیفیت کار است"),
+        ("حجم نمونه Impaired", "۹۳ سوژه در برابر ۱۶۸ گره باعث نویز بیشتر در برآورد همبستگی می‌شود"),
+        ("تعداد کم یال‌های منفی", "فقط ۲ یال از ۱۱۲۲ یال منفی است و اثر رقابت ناچیز است"),
+        ("ماهیت همبستگی", "همبستگی بین‌فردی ساختاری است و نشان‌دهنده اتصال عملکردی مستقیم نیست"),
+        ("دامنه نتیجه‌گیری", "نتیجه آزمون جایگشت نشان می‌دهد تفاوت‌ها برای ادعای بالینی کافی نیستند"),
     ]
     gap4 = 0.15
     w4 = (CW - 3 * gap4) / 4
     for i, (title, body) in enumerate(warns):
         add_card(slide, M + i * (w4 + gap4), 5.42, w4, 1.35, title=title, body=body,
                  fill=C50, border=C100, accent=C500, title_color=C700, title_size=12.0, body_size=9.7)
-    add_notes(slide, "روش آزمون جایگشت، نتایج p=0.58 و p=0.68 و نتیجه‌گیری صادقانه: بدون ادعای بالینی.")
+    add_notes(slide, "روش آزمون جایگشت، نتایج p=0.58 و p=0.68 و تبیین دامنه تحلیل بدون ادعای بالینی.")
 
 
 def slide22(slide):
@@ -1004,7 +1004,7 @@ def slide22(slide):
              body=["class StagHunt: payoffs, is_nash,", "greatest_ne, best_response", "pair table + limbic4 + sweep + permutation"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.5)
     add_card(slide, 7.55, 5.60, 5.23, 0.80, title=None,
-             body=["اعتبارسنجی: خطای پتانسیل 3.04e-14 · همه تعادل‌ها تأیید شد · بازاجرا همان اعداد"],
+             body=["راستی‌آزمایی: خطای پتانسیل 3.04e-14 · تأیید همه تعادل‌ها · اجرای مستقل phase2 بدون feature_table"],
              fill=GOLD_BG, border=GOLD_LINE, accent=GOLD, body_size=9.8)
     add_notes(slide, "دستور اجرای فاز ۱ و ۲ و ساخت ZIP، معرفی توابع و اعتبارسنجی.")
 
@@ -1042,7 +1042,7 @@ def slide23(slide):
 
 
 def slide24(slide):
-    add_header(slide, "۰۵ · کد و تحویل", "مثال‌های جانبی: شهود و خلاقیت", 24)
+    add_header(slide, "۰۵ · کد و تحویل", "مدل‌ها و مثال‌های تکمیلی", 24)
     gap = 0.20
     w = (CW - 2 * gap) / 3
     cards = [
@@ -1081,13 +1081,13 @@ def slide24(slide):
 
 
 def slide25(slide):
-    add_header(slide, "۰۵ · جمع‌بندی", "محدودیت‌ها و نکات صادقانه", 25)
+    add_header(slide, "۰۵ · جمع‌بندی", "محدودیت‌های مدل و داده", 25)
     cards = [
         ("۱ · همبستگی ساختاری", "همبستگی بین افراد است؛ به معنی اتصال عملکردی مستقیم مغز نیست."),
-        ("۲ · نمونه Impaired کوچک", "۹۳ نفر در برابر ۱۶۸ گره ⇒ همبستگی نویزی‌تر؛ آستانه Impaired به ۰.۳۲۷ رسید."),
+        ("۲ · حجم نمونه Impaired", "۹۳ سوژه در برابر ۱۶۸ گره نویز همبستگی را افزایش داد و آستانه به ۰.۳۲۷ رسید."),
         ("۳ · فقط ۲ یال منفی", "از ۱۱۲۲ یال؛ جنبه رقابت در داده واقعی بسیار کم‌رنگ است."),
         ("۴ · پارامترهای مدل", "η = 0.4، φ = 0.5، چگالی ۸٪ و h انتخاب مدل‌سازی‌اند؛ جاروب η گزارش شد."),
-        ("۵ · آزمون جایگشت", "p = 0.58 و 0.68 ⇒ تفاوت دو گروه از نویز برچسب‌ها بزرگ‌تر نیست؛ ادعای بالینی نمی‌کنیم."),
+        ("۵ · آزمون جایگشت", "با p = 0.58 و p = 0.68 تفاوت دو گروه از نویز تصادفی برچسب‌ها بیشتر نیست."),
         ("۶ · شباهت خانوادگی", "از خانواده بازی‌های آستانه‌ای؛ نوآوری: انتخاب تعادل، ریسک‌غالب، g_i وابسته به آتروفی، p* و جایگشت."),
     ]
     gap = 0.20
@@ -1097,9 +1097,9 @@ def slide25(slide):
         add_card(slide, M + col * (w + gap), 1.50 + row * 2.28, w, 2.10, title=title, body=body,
                  fill=C50, border=C100, accent=C500 if i != 4 else GOLD, title_color=C700, title_size=13.2, body_size=10.5)
     add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, M, 6.12, CW, 0.65, fill=C800, radius=0.12)
-    add_text(slide, M + 0.2, 6.22, CW - 0.4, 0.45, "مدل را ابزار تحلیل معرفی می‌کنیم، نه مدرک بالینی.",
+    add_text(slide, M + 0.2, 6.22, CW - 0.4, 0.45, "این پیاده‌سازی یک چارچوب تحلیلی بر پایه نظریه بازی‌هاست و ادعای تشخیص بالینی ندارد.",
              size=12.5, color=WHITE, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, space_after=0)
-    add_notes(slide, "شش محدودیت اصلی و پیام صداقت علمی: مدل ابزار تحلیل است نه مدرک بالینی.")
+    add_notes(slide, "مرور شش محدودیت اصلی داده و مدل و تأکید بر ماهیت تحلیلی نتایج.")
 
 
 def slide26(slide):
@@ -1125,7 +1125,7 @@ def slide26(slide):
     summaries = [
         "فاز ۱: ۱۶۸ گره، ۱۱۲۲ یال، residual + FDR + دو گراف",
         "فاز ۲: شکار گوزن، ۴ مؤلفه، جدول پرداخت، تعادل نش",
-        "صداقت: آزمون جایگشت غیرمعنادار ⇒ بدون ادعای بالینی",
+        "آزمون جایگشت: p = 0.58 و 0.68 (تفاوت آماری معنادار نیست)",
         "بازتولیدپذیری: کد پایتون + build_submission.py + خروجی‌ها",
     ]
     for i, txt in enumerate(summaries):
