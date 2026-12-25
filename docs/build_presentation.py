@@ -551,7 +551,7 @@ def slide06(slide):
     add_kpi(slide, M + 2 * (w + gap), 3.10, w, 1.30, "بدون CDR · ۱۸۰ نفر", "کنار گذاشته شد", dark=False, value_size=19, label_size=11)
     add_card(slide, M, 4.80, CW, 1.75, title="ساختارهای زیرقشری (۷ جفت، هر دو نیمکره)",
              body=["Thalamus-Proper · Caudate · Putamen · Pallidum · Hippocampus · Amygdala · Accumbens-area",
-                   "داده‌های ناموجود: S_subcentral_ant در ۱۳ سوژه پس از حذف MR2 (۱۵ خام) و S_paracentral در ۲ سوژه (مدیریت با NaN در همبستگی جفتی)",
+                   "داده‌های ناموجود: lh_S_subcentral_ant در ۱۳ سوژه پس از حذف MR2 (۱۵ خام) و rh_S_paracentral در ۲ سوژه (مدیریت با NaN در همبستگی جفتی)",
                    "چرا این ۱۶۸ گره؟ مقیاس بزرگ‌تر از مثال استاد + حضور هیپوکامپ و آمیگدال مرتبط با آلزایمر"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.6)
     add_notes(slide, "تعریف ۱۶۸ گره (۱۵۴ قشری + ۱۴ زیرقشری) و گروه‌بندی ۱۳۲/۹۳ بر اساس CDR.")
@@ -916,7 +916,7 @@ def slide19(slide):
     add_table(slide, M, 2.82, 7.20, 2.85, data, col_widths=[3.2, 2.0, 2.0], font_size=10.3, header_size=10.7,
               align_cols=[PP_ALIGN.RIGHT, PP_ALIGN.CENTER, PP_ALIGN.CENTER], rtl_cols=[True, True, True])
     add_card(slide, 7.95, 2.82, 4.83, 1.35, title="چه کسی بیرون می‌ماند؟",
-             body=["عامل اصلی خروج، کم‌ارتباطی در گراف است", "میانگین d بیرون ۰.۱۹۵ در برابر داخل ۰.۳۱۲", "هر دو هیپوکامپ در ائتلاف می‌مانند"],
+             body=["عامل اصلی خروج، کم‌ارتباطی در گراف است", "Control: ۳۴ بیرون (d=۰.۱۹۵) · Impaired: ۲۷ بیرون (d=۰.۲۱۴)", "هر دو هیپوکامپ در ائتلاف می‌مانند"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=12.5, body_size=9.8)
     add_card(slide, 7.95, 4.32, 4.83, 1.35, title="بزرگ‌ترین تعادل در برابر بیشینه پتانسیل",
              body=["بزرگ‌ترین از تکرار یکنوا از حالت همه Stag", "هیچ‌کدام از ۳۰۰ شروع به آن نرسیدند", "پس اندازه و پتانسیل دو مفهوم جدا هستند"],
@@ -936,7 +936,7 @@ def slide20(slide):
              size=9.3, color=MUTED, align=PP_ALIGN.CENTER, space_after=0)
     add_card(slide, 8.80, 1.45, 3.98, 3.95, title="خواندن نمودار",
              body=["• نمودار چپ: اندازه بزرگ‌ترین ائتلاف Stag با افزایش η کوچک‌تر می‌شود",
-                   "• نمودار راست: آستانه باور p*؛ در مقادیر بالای ۰.۵، تعادل Hare-Hare ریسک‌غالب می‌شود",
+                   "• نمودار راست: بالای p*=۰.۵ تعادل Hare-Hare ریسک‌غالب و بالای η=۰.۸۷۹ (p*=۱) تعادل Stag-Stag در Impaired حذف می‌شود",
                    "• η = 0.4 انتخاب مدل است؛ جاروب کامل در coalition_sweep.csv"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.4)
     notes = [

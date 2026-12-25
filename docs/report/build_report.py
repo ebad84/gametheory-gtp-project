@@ -87,7 +87,7 @@ p3 = page(3,"","""
 <li>هر سوژه: <span class="l">aseg.stats</span> (۴۸ ساختار زیرقشری و عمومی) و <span class="l">aparc.stats</span> (اطلس ۳۴ ناحیه) و <span class="l">aparc.a2005s.stats</span> (اطلس ریزتر با ۷۷ ناحیه در هر نیمکره).</li>
 <li>برچسب بیماری: ستون <span class="l">CDR</span> فایل <span class="l">oasis_cross-sectional.csv</span>؛ ۲۰۱ سوژه (عمدتاً جوان) CDR ندارند و فقط در بررسی‌های عمومی کاربرد دارند.</li>
 <li>فایل اکسل همراه داده جدول تکرارپذیری اسکن (reliability با ۲۰ ردیف) بود و برچسب بالینی نداشت.</li>
-<li>در اطلس ریزتر دو ناحیه برای چند سوژه موجود نبود (<span class="l">S_subcentral_ant</span> برای ۱۵ نفر خام / ۱۳ نفر پس از حذف MR2 و <span class="l">S_paracentral</span> برای ۲ نفر)؛ با همبستگی «جفت‌کامل» مدیریت شد.</li></ul>
+<li>در اطلس ریزتر دو ناحیه برای چند سوژه موجود نبود (<span class="l">lh_S_subcentral_ant</span> برای ۱۵ نفر خام / ۱۳ نفر پس از حذف MR2 و <span class="l">rh_S_paracentral</span> برای ۲ نفر)؛ با همبستگی «جفت‌کامل» مدیریت شد.</li></ul>
 <h2>گروه‌بندی بالینی</h2>
 <table><tr><th>گروه</th><th>معیار</th><th>تعداد (پس از حذف MR2)</th></tr>
 <tr><td>Control</td><td><span class="l">CDR = 0</span></td><td>۱۳۲</td></tr>
@@ -183,8 +183,8 @@ p8 = page(8,"","""
 <tr><td>همه‌Hare تعادل است؟ / همه‌Stag؟</td><td colspan="2">بله / خیر</td></tr></table>
 <img class="fig" src="../../outputs/stag_hunt_summary.png" style="width:150mm">
 <p style="font-size:9.6pt;text-align:center">چپ: اندازه ائتلاف با بزرگ‌شدن سود امن. راست: آستانه باور p* برای زوج هیپوکامپ.</p>
-<div class="cards"><div class="card"><h3>گره‌های خارج از ائتلاف</h3>عامل اصلی خروج، کم‌ارتباطی در گراف است: میانگین d گره‌های بیرون‌مانده ۰٫۱۹۵ در برابر ۰٫۳۱۲ درون ائتلاف است و هر دو هیپوکامپ داخل ائتلاف می‌مانند.</div>
-<div class="card"><h3>فروپاشی ناگهانی</h3>در گروه Impaired، برای <span class="l">η ≥ 0.85</span> ائتلاف یکباره به صفر می‌رسد؛ در Control تا ۶۶ ناحیه باقی می‌ماند.</div></div>
+<div class="cards"><div class="card"><h3>گره‌های خارج از ائتلاف</h3>عامل اصلی خروج، کم‌ارتباطی در گراف است: میانگین d گره‌های بیرون‌مانده در Control برابر ۰٫۱۹۵ (۳۴ ناحیه) و در Impaired برابر ۰٫۲۱۴ (۲۷ ناحیه) است و هر دو هیپوکامپ داخل ائتلاف می‌مانند.</div>
+<div class="card"><h3>فروپاشی ناگهانی</h3>در گروه Impaired برای <span class="l">η ≥ 0.85</span> ائتلاف به صفر می‌رسد (Control تا ۶۶ ناحیه می‌ماند) و در زوج هیپوکامپ برای <span class="l">η &gt; 0.879</span> تعادل Stag-Stag حذف می‌شود.</div></div>
 <h2>آزمون جایگشت (۱۵۰ بار بُرزدن برچسب‌ها)</h2>
 <table><tr><th>آماره</th><th>مقدار مشاهده‌شده</th><th>p</th></tr>
 <tr><td>تفاوت اندازه ائتلاف (Control − Impaired)</td><td>−۷</td><td>۰٫۵۸</td></tr>

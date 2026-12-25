@@ -1,3 +1,3 @@
 group,h,greatest_stag_coalition,all_Hare_is_NE,all_Stag_is_NE,random_starts,n_distinct_NE,share_ending_all_Hare,mean_coalition_size,share_ending_in_greatest_NE,potential_greatest_NE,potential_best_found,best_found_size
-control,1.0238,134,True,False,300,8,0.0,123.93333333333334,0.0,99.41185386239573,99.71478562991808,127
-impaired,1.0238,141,True,False,300,15,0.0,132.18666666666667,0.0,83.18829342371276,83.28645661570161,135
+control,1.0238,134,True,False,300,8,0.0,123.93333333333334,0.0,99.41185386239579,99.71478562991814,127
+impaired,1.0238,141,True,False,300,15,0.0,132.18666666666667,0.0,83.18829342371274,83.28645661570155,135

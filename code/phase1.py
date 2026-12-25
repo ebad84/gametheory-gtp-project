@@ -210,7 +210,8 @@ def main():
     both = pd.concat([groups["control"], groups["impaired"]])
     Rb = pd.DataFrame(residualize(both[nodes].values.astype(float), design(both)), index=both.index, columns=nodes)
     c, i = Rb.loc[groups["control"].index], Rb.loc[groups["impaired"].index]
-    pooled = np.sqrt(((len(c) - 1) * c.var() + (len(i) - 1) * i.var()) / (len(c) + len(i) - 2))
+    nc, ni = c.count(), i.count()
+    pooled = np.sqrt(((nc - 1) * c.var() + (ni - 1) * i.var()) / (nc + ni - 2))
     d = (c.mean() - i.mean()) / pooled
     pd.DataFrame({"node": nodes, "lobe": [lobe_of(v) for v in nodes], "hemi": [hemi_of(v) for v in nodes],
                   "cohen_d_atrophy": d.values}).to_csv(out / "node_atrophy.csv", index=False)

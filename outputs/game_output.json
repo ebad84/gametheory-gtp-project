@@ -35,7 +35,7 @@
     }
   },
   "verification": {
-    "max_abs_error_potential_identity": 3.042011087472929e-14
+    "max_abs_error_potential_identity": 3.9968028886505635e-14
   },
   "focal_pair_hippocampi": {
     "control": {
@@ -122,8 +122,8 @@
       "share_ending_all_Hare": 0.0,
       "mean_coalition_size": 123.93333333333334,
       "share_ending_in_greatest_NE": 0.0,
-      "potential_greatest_NE": 99.41185386239573,
-      "potential_best_found": 99.71478562991808,
+      "potential_greatest_NE": 99.41185386239579,
+      "potential_best_found": 99.71478562991814,
       "best_found_size": 127
     },
     "impaired": {
@@ -136,14 +136,27 @@
       "share_ending_all_Hare": 0.0,
       "mean_coalition_size": 132.18666666666667,
       "share_ending_in_greatest_NE": 0.0,
-      "potential_greatest_NE": 83.18829342371276,
-      "potential_best_found": 83.28645661570161,
+      "potential_greatest_NE": 83.18829342371274,
+      "potential_best_found": 83.28645661570155,
       "best_found_size": 135
     },
     "who_drops_out_control": {
+      "n_excluded": 34,
+      "n_included": 134,
       "mean_atrophy_d_excluded": 0.19538235294117648,
       "mean_atrophy_d_included": 0.31243283582089554,
       "mannwhitney_p_excluded_more_atrophic": 0.9994894027550828,
+      "hippocampi_in_coalition": {
+        "Left-Hippocampus": 1,
+        "Right-Hippocampus": 1
+      }
+    },
+    "who_drops_out_impaired": {
+      "n_excluded": 27,
+      "n_included": 141,
+      "mean_atrophy_d_excluded": 0.21374074074074076,
+      "mean_atrophy_d_included": 0.3031063829787234,
+      "mannwhitney_p_excluded_more_atrophic": 0.9914867118881796,
       "hippocampi_in_coalition": {
         "Left-Hippocampus": 1,
         "Right-Hippocampus": 1
@@ -165,7 +178,7 @@
   "caveats": [
     "w_ij are structural covariances between subjects, not functional connections.",
     "h (eta) and phi are modelling choices; the conclusions are shown for a sweep of eta in coalition_sweep.csv.",
-    "Impaired has fewer subjects (93) so its correlations are noisier; weights are equalised in mean strength, and a permutation test quantifies whether the group differences exceed label noise.",
+    "Impaired has fewer subjects (93) so its raw correlations are larger on average (mean strength 5.24 vs 4.39, raw hippocampal r = 0.790 vs 0.752); weights are rescaled by 0.837 for equal mean strength, which sets a_i = 0.8794 in the 2x2 pair. Shared integrity G isolates pure topology differences, and a permutation test quantifies whether group differences exceed label noise.",
     "The network-wide stag hunt belongs to the family of threshold/coordination games (as in Granovetter-type models); the new part here is the equilibrium-selection analysis and the atrophy-based integrity."
   ],
   "files": [

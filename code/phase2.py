@@ -79,6 +79,14 @@ def pos_weights(edges_df, nodes, group):
 
 
 def make_A(Wc, Wi, g):
+    """Equalise mean positive strength across groups and apply shared atrophy integrity G.
+
+    Shared G isolates pure network-topology differences between Control and Impaired (and keeps
+    the permutation test unbiased). Note: in the 2x2 pair ratio a_i / a_c, the shared factor
+    g_i * g_j cancels out, so a_i = 0.8794 reflects the group mean-strength rescaling (scale ~ 0.837)
+    applied to the raw Impaired hippocampal correlation (0.790 vs 0.752 in Control).
+    For a disease-only integrity comparison, one would instead use (Wc, Wi * G).
+    """
     Wi = Wi * Wc.sum(1).mean() / Wi.sum(1).mean()          # equal mean strength in both groups
     G = np.outer(g, g)
     return Wc * G, Wi * G
@@ -97,7 +105,8 @@ def pipeline(df, nodes, ctrl_idx, imp_idx, phi, density, fdr):
     both = df.loc[list(ctrl_idx) + list(imp_idx)]
     Rb = residualize(both[nodes].values.astype(float), design(both))
     c, i = Rb[:len(ctrl_idx)], Rb[len(ctrl_idx):]
-    pooled = np.sqrt(((len(c) - 1) * np.nanvar(c, 0, ddof=1) + (len(i) - 1) * np.nanvar(i, 0, ddof=1)) / (len(c) + len(i) - 2))
+    nc_cnt = np.sum(~np.isnan(c), axis=0); ni_cnt = np.sum(~np.isnan(i), axis=0)
+    pooled = np.sqrt(((nc_cnt - 1) * np.nanvar(c, 0, ddof=1) + (ni_cnt - 1) * np.nanvar(i, 0, ddof=1)) / (nc_cnt + ni_cnt - 2))
     d = (np.nanmean(c, 0) - np.nanmean(i, 0)) / pooled
     A_c, A_i = make_A(W["c"], W["i"], integrity(d, phi))
     return A_c, A_i, d
@@ -203,11 +212,17 @@ def main():
                     "best_found_size": int(sum(best_u))}
         node_rows[f"in_coalition_{grp}"] = s_big
     nc = pd.DataFrame(node_rows); nc.to_csv(out / "node_coalition.csv", index=False)
-    inc, exc = nc[nc.in_coalition_control == 1].atrophy_d, nc[nc.in_coalition_control == 0].atrophy_d
-    mw = stats.mannwhitneyu(exc, inc, alternative="greater") if len(exc) and len(inc) else None
-    net["who_drops_out_control"] = {"mean_atrophy_d_excluded": float(exc.mean()), "mean_atrophy_d_included": float(inc.mean()),
-                                    "mannwhitney_p_excluded_more_atrophic": float(mw.pvalue) if mw else None,
-                                    "hippocampi_in_coalition": {n: int(nc.set_index("node").loc[n, "in_coalition_control"]) for n in FOCAL_PAIR}}
+    nc_idx = nc.set_index("node")
+    for grp in ("control", "impaired"):
+        col = f"in_coalition_{grp}"
+        inc, exc = nc[nc[col] == 1].atrophy_d, nc[nc[col] == 0].atrophy_d
+        mw = stats.mannwhitneyu(exc, inc, alternative="greater") if len(exc) and len(inc) else None
+        net[f"who_drops_out_{grp}"] = {
+            "n_excluded": int(len(exc)), "n_included": int(len(inc)),
+            "mean_atrophy_d_excluded": float(exc.mean()), "mean_atrophy_d_included": float(inc.mean()),
+            "mannwhitney_p_excluded_more_atrophic": float(mw.pvalue) if mw else None,
+            "hippocampi_in_coalition": {n: int(nc_idx.loc[n, col]) for n in FOCAL_PAIR},
+        }
 
     # ---- 5. sweep over the safe payoff h (eta)
     etas = np.round(np.arange(0.05, 0.951, 0.05), 2); sw = []
@@ -215,7 +230,11 @@ def main():
         row = {"eta": float(e)}
         for grp, A in (("control", A_c), ("impaired", A_i)):
             row[f"coalition_{grp}"] = int(StagHunt(A, e * np.median(A_c.sum(1))).greatest_ne().sum())
-        row["p_star_control"] = float(e); row["p_star_impaired"] = float(e * a_c / a_i)
+        p_ctrl = float(e)
+        p_imp = float(e * a_c / a_i)
+        row["p_star_control"] = p_ctrl if p_ctrl <= 1.0 else np.nan
+        row["p_star_impaired"] = p_imp if p_imp <= 1.0 else np.nan
+        row["stag_ne_exists_impaired"] = bool(p_imp <= 1.0)
         sw.append(row)
     sw = pd.DataFrame(sw); sw.to_csv(out / "coalition_sweep.csv", index=False)
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
@@ -224,12 +243,20 @@ def main():
     ax[0].axvline(a.eta, color="grey", ls=":"); ax[0].set_xlabel("safe payoff h (relative, eta)"); ax[0].set_ylabel("largest stag coalition (of 168)")
     ax[0].set_title("Network stag hunt: coalition size"); ax[0].legend(frameon=False); ax[0].grid(alpha=.3)
     ax[1].plot(sw.eta, sw.p_star_control, color="#2e8b57", lw=2, label="Control")
-    ax[1].plot(sw.eta, sw.p_star_impaired, color="#c0392b", lw=2, label="Impaired")
+    valid_imp = sw.p_star_impaired.notna()
+    eta_imp_plot = np.append(sw.eta[valid_imp].values, a_i)
+    p_imp_plot = np.append(sw.p_star_impaired[valid_imp].values, 1.0)
+    ax[1].plot(eta_imp_plot, p_imp_plot, color="#c0392b", lw=2, label="Impaired (NE lost for eta > 0.879)")
+    ax[1].scatter([a_i], [1.0], color="#c0392b", s=28, zorder=5)
     ax[1].axhline(0.5, color="black", lw=1, ls="--")
-    ax[1].text(0.05, 0.54, "above p* = 0.5:\nHare-Hare risk dominant", fontsize=8, va="bottom", ha="left",
-               bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="none", alpha=0.85))
+    ax[1].axhline(1.0, color="#7f8c8d", lw=1, ls=":")
+    ax[1].axvline(a_i, color="#c0392b", lw=0.9, ls=":", alpha=0.7)
+    ax[1].text(0.05, 0.53, "above p* = 0.5:\nHare-Hare risk dominant", fontsize=7.8, va="bottom", ha="left",
+               bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85))
+    ax[1].text(0.05, 1.015, "p* = 1: (Stag, Stag) NE ceases to exist", fontsize=7.5, color="#555555", va="bottom", ha="left")
+    ax[1].set_ylim(0.0, 1.12)
     ax[1].set_xlabel("safe payoff h (relative, eta)"); ax[1].set_ylabel("belief threshold p* for Stag")
-    ax[1].set_title("Hippocampus pair: how sure must you be?"); ax[1].legend(frameon=False); ax[1].grid(alpha=.3)
+    ax[1].set_title("Hippocampus pair: how sure must you be?"); ax[1].legend(frameon=False, loc="lower right", fontsize=8); ax[1].grid(alpha=.3)
     fig.savefig(out / "stag_hunt_summary.png", dpi=150, bbox_inches="tight"); plt.close(fig)
 
     # ---- 6. permutation test (are Control/Impaired differences larger than label noise?)
@@ -274,14 +301,14 @@ def main():
         "caveats": [
             "w_ij are structural covariances between subjects, not functional connections.",
             "h (eta) and phi are modelling choices; the conclusions are shown for a sweep of eta in coalition_sweep.csv.",
-            "Impaired has fewer subjects (93) so its correlations are noisier; weights are equalised in mean strength, and a permutation test quantifies whether the group differences exceed label noise.",
+            "Impaired has fewer subjects (93) so its raw correlations are larger on average (mean strength 5.24 vs 4.39, raw hippocampal r = 0.790 vs 0.752); weights are rescaled by 0.837 for equal mean strength, which sets a_i = 0.8794 in the 2x2 pair. Shared integrity G isolates pure topology differences, and a permutation test quantifies whether group differences exceed label noise.",
             "The network-wide stag hunt belongs to the family of threshold/coordination games (as in Granovetter-type models); the new part here is the equilibrium-selection analysis and the atrophy-based integrity."],
         "files": ["payoff_matrix.csv", "payoff_matrix_limbic4.csv", "node_coalition.csv", "coalition_sweep.csv", "stag_hunt_summary.png"]}
     with open(out / "game_output.json", "w") as fh:
         json.dump(out_json, fh, indent=2, ensure_ascii=False)
     pd.DataFrame([{"group": k, **{kk: vv for kk, vv in v.items() if not isinstance(vv, dict)}} for k, v in net.items() if k in games]).to_csv(out / "equilibria_summary.csv", index=False)
     print(json.dumps(verification), json.dumps(pair_json, indent=0)[:900])
-    print(json.dumps(lim_json)); print(json.dumps({k: net[k] for k in games}, indent=0)); print(json.dumps(net["who_drops_out_control"])); print(json.dumps(perm))
+    print(json.dumps(lim_json)); print(json.dumps({k: net[k] for k in games}, indent=0)); print(json.dumps(net["who_drops_out_control"])); print(json.dumps(net["who_drops_out_impaired"])); print(json.dumps(perm))
 
 
 if __name__ == "__main__":
