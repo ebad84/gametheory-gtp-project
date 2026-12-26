@@ -791,7 +791,7 @@ def slide15(slide):
         {"text": "بازی پتانسیل دقیق", "size": 15, "bold": True, "color": C300, "align": PP_ALIGN.RIGHT, "rtl": True, "space_after": 4},
         {"text": "Φ(s) = ½ sᵀ A s − h Σ s", "size": 14, "bold": True, "color": WHITE, "align": PP_ALIGN.LEFT, "rtl": False, "font": MONO, "space_after": 3},
         {"text": "چون بازی پتانسیل دقیق دارد، تعادل نش خالص وجود دارد و پویایی بهترین پاسخ همگرا می‌شود.", "size": 11.8, "color": C50, "align": PP_ALIGN.RIGHT, "rtl": True, "space_after": 3},
-        {"text": "تست عددی اتحاد پتانسیل:  max |Δu_i − ΔΦ| = 3.04e-14", "size": 11.2, "color": C300, "align": PP_ALIGN.RIGHT, "rtl": True},
+        {"text": "تست عددی اتحاد پتانسیل:  max |Δu_i − ΔΦ| = 3.997e-14", "size": 11.2, "color": C300, "align": PP_ALIGN.RIGHT, "rtl": True},
     ], fill=C800, border=C700, accent=GOLD)
     add_notes(slide, "توضیح A_ij، یکپارچگی وابسته به آتروفی، h و اثبات بازی پتانسیل دقیق.")
 
@@ -1004,7 +1004,7 @@ def slide22(slide):
              body=["class StagHunt: payoffs, is_nash,", "greatest_ne, best_response", "pair table + limbic4 + sweep + permutation"],
              fill=C50, border=C100, accent=C500, title_color=C700, title_size=13.5, body_size=10.5)
     add_card(slide, 7.55, 5.60, 5.23, 0.80, title=None,
-             body=["راستی‌آزمایی: خطای پتانسیل 3.04e-14 · تأیید همه تعادل‌ها · اجرای مستقل phase2 بدون feature_table"],
+             body=["راستی‌آزمایی: خطای پتانسیل 3.997e-14 · تأیید همه تعادل‌ها · اجرای مستقل phase2 بدون feature_table"],
              fill=GOLD_BG, border=GOLD_LINE, accent=GOLD, body_size=9.8)
     add_notes(slide, "دستور اجرای فاز ۱ و ۲ و ساخت ZIP، معرفی توابع و اعتبارسنجی.")
 

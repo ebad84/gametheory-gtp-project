@@ -33,7 +33,7 @@ STUDENT = "محمدرضا عباداله"
 STUDENT_ID = "40323115132"
 ZIP_STEM = f"GTP_Ebadollah_{STUDENT_ID}"
 
-CODE_FILES = ["common.py", "phase1.py", "phase2.py"]
+CODE_FILES = ["common.py", "phase1.py", "phase2.py", "game_tree.py"]
 
 OUTPUT_FILES = [
     # --- required by the project statement ---
@@ -53,6 +53,9 @@ OUTPUT_FILES = [
     "node_coalition.csv",
     "coalition_sweep.csv",
     "stag_hunt_summary.png",
+    "game_tree.png",
+    "game_tree_limbic4.png",
+    "game_tree_output.json",
 ]
 
 REQUIRED_OUTPUTS = {"graph.png", "graph_neighbors.txt", "payoff_matrix.csv", "game_output.json"}
@@ -119,6 +122,15 @@ def check_project(root: Path) -> None:
     if game["game_definition"]["players"]["n_players"] != 168:
         fail("game_output.json: expected 168 players")
     ok("game_output.json: valid JSON with all expected sections (168 players)")
+
+    # game_tree_output.json sanity
+    try:
+        gt = json.loads((root / "outputs" / "game_tree_output.json").read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        fail(f"game_tree_output.json is not valid JSON: {exc}")
+    if "two_player_hippocampi" not in gt or "four_player_limbic" not in gt:
+        fail("game_tree_output.json missing required sections")
+    ok("game_tree_output.json: valid JSON (2P + 4P extensive-form trees & SPE)")
 
     # video
     video = root / "video.mp4"

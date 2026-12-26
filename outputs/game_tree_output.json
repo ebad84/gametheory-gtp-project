@@ -1,0 +1,520 @@
+{
+  "description": "Extensive-form game trees (simultaneous with information set & sequential with backward induction SPE) derived from Phase-2 Stag Hunt payoffs.",
+  "two_player_hippocampi": {
+    "control": {
+      "players": [
+        "Left-Hippocampus",
+        "Right-Hippocampus"
+      ],
+      "payoffs": {
+        "Stag-Stag": [
+          1.0,
+          1.0
+        ],
+        "Stag-Hare": [
+          0.0,
+          0.4
+        ],
+        "Hare-Stag": [
+          0.4,
+          0.0
+        ],
+        "Hare-Hare": [
+          0.4,
+          0.4
+        ]
+      },
+      "simultaneous_pure_NE": [
+        [
+          "Stag",
+          "Stag"
+        ],
+        [
+          "Hare",
+          "Hare"
+        ]
+      ],
+      "information_set_P2": [
+        "after_Stag",
+        "after_Hare"
+      ],
+      "sequential_backward_induction": {
+        "P2_given_Stag": "Stag",
+        "P2_given_Hare": "Hare",
+        "P1_root": "Stag",
+        "SPE_strategy_profile": {
+          "Left-Hippocampus": "Stag",
+          "Right-Hippocampus": "(Stag if Stag, Hare if Hare)"
+        },
+        "SPE_outcome_path": [
+          "Stag",
+          "Stag"
+        ],
+        "SPE_payoffs": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "impaired": {
+      "players": [
+        "Left-Hippocampus",
+        "Right-Hippocampus"
+      ],
+      "payoffs": {
+        "Stag-Stag": [
+          0.8794,
+          0.8794
+        ],
+        "Stag-Hare": [
+          0.0,
+          0.4
+        ],
+        "Hare-Stag": [
+          0.4,
+          0.0
+        ],
+        "Hare-Hare": [
+          0.4,
+          0.4
+        ]
+      },
+      "simultaneous_pure_NE": [
+        [
+          "Stag",
+          "Stag"
+        ],
+        [
+          "Hare",
+          "Hare"
+        ]
+      ],
+      "information_set_P2": [
+        "after_Stag",
+        "after_Hare"
+      ],
+      "sequential_backward_induction": {
+        "P2_given_Stag": "Stag",
+        "P2_given_Hare": "Hare",
+        "P1_root": "Stag",
+        "SPE_strategy_profile": {
+          "Left-Hippocampus": "Stag",
+          "Right-Hippocampus": "(Stag if Stag, Hare if Hare)"
+        },
+        "SPE_outcome_path": [
+          "Stag",
+          "Stag"
+        ],
+        "SPE_payoffs": [
+          0.8794,
+          0.8794
+        ]
+      }
+    }
+  },
+  "four_player_limbic": {
+    "control": {
+      "players_order": [
+        "Left-Hippocampus",
+        "Right-Hippocampus",
+        "Left-Amygdala",
+        "Right-Amygdala"
+      ],
+      "simultaneous_pure_NE": [
+        "SSSS",
+        "HHHH"
+      ],
+      "decisions_by_history": {
+        "HHH": "H",
+        "HHS": "S",
+        "HSH": "H",
+        "HSS": "S",
+        "SHH": "H",
+        "SHS": "S",
+        "SSH": "S",
+        "SSS": "S",
+        "HH": "S",
+        "HS": "S",
+        "SH": "S",
+        "SS": "S",
+        "H": "S",
+        "S": "S",
+        "": "S"
+      },
+      "SPE_outcome_path": "SSSS",
+      "SPE_payoffs": [
+        0.9862,
+        1.0138,
+        0.8832,
+        1.0139
+      ],
+      "SPE_potential": 0.3486,
+      "all_leaves": {
+        "SSSS": {
+          "payoffs": [
+            0.9862,
+            1.0138,
+            0.8832,
+            1.0139
+          ],
+          "potential": 0.3486,
+          "is_pure_NE": true
+        },
+        "SSSH": {
+          "payoffs": [
+            0.7161,
+            0.7215,
+            0.4317,
+            0.4
+          ],
+          "potential": -0.2654,
+          "is_pure_NE": false
+        },
+        "SSHS": {
+          "payoffs": [
+            0.7731,
+            0.7952,
+            0.4,
+            0.5624
+          ],
+          "potential": -0.1346,
+          "is_pure_NE": false
+        },
+        "SSHH": {
+          "payoffs": [
+            0.503,
+            0.503,
+            0.4,
+            0.4
+          ],
+          "potential": -0.297,
+          "is_pure_NE": false
+        },
+        "SHSS": {
+          "payoffs": [
+            0.4833,
+            0.4,
+            0.6647,
+            0.7217
+          ],
+          "potential": -0.2652,
+          "is_pure_NE": false
+        },
+        "SHSH": {
+          "payoffs": [
+            0.2131,
+            0.4,
+            0.2131,
+            0.4
+          ],
+          "potential": -0.5869,
+          "is_pure_NE": false
+        },
+        "SHHS": {
+          "payoffs": [
+            0.2701,
+            0.4,
+            0.4,
+            0.2701
+          ],
+          "potential": -0.5299,
+          "is_pure_NE": false
+        },
+        "SHHH": {
+          "payoffs": [
+            0.0,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HSSS": {
+          "payoffs": [
+            0.4,
+            0.5108,
+            0.6701,
+            0.7438
+          ],
+          "potential": -0.2377,
+          "is_pure_NE": false
+        },
+        "HSSH": {
+          "payoffs": [
+            0.4,
+            0.2185,
+            0.2185,
+            0.4
+          ],
+          "potential": -0.5815,
+          "is_pure_NE": false
+        },
+        "HSHS": {
+          "payoffs": [
+            0.4,
+            0.2923,
+            0.4,
+            0.2923
+          ],
+          "potential": -0.5077,
+          "is_pure_NE": false
+        },
+        "HSHH": {
+          "payoffs": [
+            0.4,
+            0.0,
+            0.4,
+            0.4
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HHSS": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.4515,
+            0.4515
+          ],
+          "potential": -0.3485,
+          "is_pure_NE": false
+        },
+        "HHSH": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.0,
+            0.4
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HHHS": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.4,
+            0.0
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HHHH": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "potential": 0.0,
+          "is_pure_NE": true
+        }
+      }
+    },
+    "impaired": {
+      "players_order": [
+        "Left-Hippocampus",
+        "Right-Hippocampus",
+        "Left-Amygdala",
+        "Right-Amygdala"
+      ],
+      "simultaneous_pure_NE": [
+        "SSSS",
+        "HHHH"
+      ],
+      "decisions_by_history": {
+        "HHH": "H",
+        "HHS": "S",
+        "HSH": "H",
+        "HSS": "S",
+        "SHH": "H",
+        "SHS": "S",
+        "SSH": "S",
+        "SSS": "S",
+        "HH": "S",
+        "HS": "S",
+        "SH": "S",
+        "SS": "S",
+        "H": "S",
+        "S": "S",
+        "": "S"
+      },
+      "SPE_outcome_path": "SSSS",
+      "SPE_payoffs": [
+        1.1914,
+        1.0952,
+        1.1887,
+        1.0431
+      ],
+      "SPE_potential": 0.6592,
+      "all_leaves": {
+        "SSSS": {
+          "payoffs": [
+            1.1914,
+            1.0952,
+            1.1887,
+            1.0431
+          ],
+          "potential": 0.6592,
+          "is_pure_NE": true
+        },
+        "SSSH": {
+          "payoffs": [
+            0.8867,
+            0.7717,
+            0.7738,
+            0.4
+          ],
+          "potential": 0.0161,
+          "is_pure_NE": false
+        },
+        "SSHS": {
+          "payoffs": [
+            0.747,
+            0.7658,
+            0.4,
+            0.6281
+          ],
+          "potential": -0.1295,
+          "is_pure_NE": false
+        },
+        "SSHH": {
+          "payoffs": [
+            0.4423,
+            0.4423,
+            0.4,
+            0.4
+          ],
+          "potential": -0.3577,
+          "is_pure_NE": false
+        },
+        "SHSS": {
+          "payoffs": [
+            0.7491,
+            0.4,
+            0.8593,
+            0.7196
+          ],
+          "potential": -0.036,
+          "is_pure_NE": false
+        },
+        "SHSH": {
+          "payoffs": [
+            0.4444,
+            0.4,
+            0.4444,
+            0.4
+          ],
+          "potential": -0.3556,
+          "is_pure_NE": false
+        },
+        "SHHS": {
+          "payoffs": [
+            0.3047,
+            0.4,
+            0.4,
+            0.3047
+          ],
+          "potential": -0.4953,
+          "is_pure_NE": false
+        },
+        "SHHH": {
+          "payoffs": [
+            0.0,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HSSS": {
+          "payoffs": [
+            0.4,
+            0.6529,
+            0.7443,
+            0.7384
+          ],
+          "potential": -0.1322,
+          "is_pure_NE": false
+        },
+        "HSSH": {
+          "payoffs": [
+            0.4,
+            0.3294,
+            0.3294,
+            0.4
+          ],
+          "potential": -0.4706,
+          "is_pure_NE": false
+        },
+        "HSHS": {
+          "payoffs": [
+            0.4,
+            0.3235,
+            0.4,
+            0.3235
+          ],
+          "potential": -0.4765,
+          "is_pure_NE": false
+        },
+        "HSHH": {
+          "payoffs": [
+            0.4,
+            0.0,
+            0.4,
+            0.4
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HHSS": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.4149,
+            0.4149
+          ],
+          "potential": -0.3851,
+          "is_pure_NE": false
+        },
+        "HHSH": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.0,
+            0.4
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HHHS": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.4,
+            0.0
+          ],
+          "potential": -0.4,
+          "is_pure_NE": false
+        },
+        "HHHH": {
+          "payoffs": [
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "potential": 0.0,
+          "is_pure_NE": true
+        }
+      }
+    }
+  },
+  "files": [
+    "game_tree.png",
+    "game_tree_limbic4.png",
+    "game_tree_output.json"
+  ]
+}
